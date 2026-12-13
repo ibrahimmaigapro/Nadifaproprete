@@ -14,8 +14,6 @@ ZONES_TXT = ", ".join(ZONES[1:-1]) + " et " + ZONES[-1]
 # Règle de déplacement, reprise telle quelle partout où le site en parle (zone d'intervention et hors zone).
 DEPLACEMENT = ("Le déplacement est gratuit dans cette zone et jusqu'à 10 km autour. De 10 à 20 km autour, "
                "il est facturé et annoncé dans le devis sur photo. Au-delà de 20 km, nous n'intervenons pas.")
-DEPLACEMENT_COURT = ("Déplacement gratuit à Toulouse, dans les <a href=\"contact.html#zone\">communes proches</a> et jusqu'à 10 km autour ; "
-                     "facturé de 10 à 20 km autour ; au-delà de 20 km, nous n'intervenons pas.")  # même règle, en une phrase
 AREA_LD = ", ".join('{ "@type": "City", "name": "%s" }' % z.split(" (")[0] for z in ZONES)
 
 def wa(text):
@@ -318,33 +316,27 @@ def avant_apres(avant, apres, alt_avant, alt_apres, titre="", sizes="min(520px, 
 
 # Résultats canapés, dans l'ordre des paramètres de avant_apres() : (photo avant, photo après, texte de la photo avant, texte de la photo après, intitulé).
 # Une photo présentée ici est une vraie photo d'une intervention Nadifa, avec l'accord du client.
+# Même liste sur l'accueil, la page Particuliers et la page Canapé ; les résultats les plus visibles d'abord.
 RESULTATS_CANAPE = [
- ("canape-velours-avant","canape-velours-apres","Canapé en velours côtelé beige avant nettoyage : traces sombres sur les assises, le dossier et le devant","Le même canapé en velours côtelé après nettoyage par Nadifa Propreté à Toulouse","Canapé velours côtelé · vue d'ensemble"),
- ("canape-velours-assise-avant","canape-velours-assise-apres","Assise d'un canapé en velours côtelé avant nettoyage : auréoles et traces sombres","Assise du même canapé après nettoyage par Nadifa Propreté","Canapé velours côtelé · assise"),
- ("canape-angle-meridienne-avant","canape-angle-meridienne-apres","Méridienne d'un canapé d'angle gris avant nettoyage : grandes auréoles sur le tissu","La même méridienne après nettoyage par Nadifa Propreté","Canapé d'angle gris · méridienne"),
- ("canape-angle-assise-avant","canape-angle-assise-apres","Assise d'un canapé d'angle gris avant nettoyage : auréoles sur le tissu","Assise du même canapé d'angle après nettoyage par Nadifa Propreté","Canapé d'angle gris · assise"),
- ("canape-boudins-avant","canape-boudins-apres","Canapé gris à boudins avant nettoyage : assises ternies et marquées","Le même canapé à boudins après nettoyage par Nadifa Propreté","Canapé gris à boudins · vue d'ensemble"),
- ("canape-avant","canape-apres","Accoudoir d'un canapé en tissu gris clair taché, avant nettoyage","Le même accoudoir après nettoyage par Nadifa Propreté : la tache a disparu","Canapé gris clair · tache sur l'accoudoir"),
-]
-
-# Résultats montrés seulement sur la page Canapé, avant ceux de RESULTATS_CANAPE (accueil et Particuliers). Même ordre de paramètres.
-RESULTATS_CANAPE_PAGE = [
- ("canape-marine-meridienne-avant","canape-marine-meridienne-apres","Méridienne d'un canapé bleu marine avant nettoyage : auréoles sur toute l'assise","La même méridienne après nettoyage par Nadifa Propreté","Canapé bleu marine · méridienne"),
- ("canape-geant-meridienne-avant","canape-geant-meridienne-apres","Grand canapé d'angle gris avant nettoyage : assises et méridienne ternies et marquées","Le même canapé d'angle après nettoyage par Nadifa Propreté","Grand canapé d'angle gris · vue d'ensemble"),
- ("canape-geant-dessus-avant","canape-geant-dessus-apres","Méridienne d'un grand canapé d'angle gris vue de dessus, avant nettoyage : traces sombres sur l'assise","La même méridienne après nettoyage par Nadifa Propreté","Grand canapé d'angle gris · méridienne"),
- ("canape-beige-meridienne-avant","canape-beige-meridienne-apres","Méridienne d'un canapé beige en bouclette avant nettoyage : auréoles et traces sombres","La même méridienne après nettoyage par Nadifa Propreté","Canapé beige bouclette · méridienne"),
- ("canape-beige-avant","canape-beige-apres","Canapé d'angle beige en bouclette avant nettoyage : grandes auréoles sur les assises","Le même canapé beige après nettoyage par Nadifa Propreté","Canapé beige bouclette · vue d'ensemble"),
  ("canape-mauve-meridienne-avant","canape-mauve-meridienne-apres","Méridienne d'un canapé mauve avant nettoyage : auréoles claires sur l'assise et l'accoudoir","La même méridienne après nettoyage par Nadifa Propreté","Canapé d'angle mauve · méridienne"),
  ("canape-mauve-avant","canape-mauve-apres","Canapé d'angle mauve avant nettoyage : assises ternies et tachées","Le même canapé d'angle mauve après nettoyage par Nadifa Propreté","Canapé d'angle mauve · vue d'ensemble"),
+ ("canape-beige-meridienne-avant","canape-beige-meridienne-apres","Méridienne d'un canapé beige en bouclette avant nettoyage : auréoles et traces sombres","La même méridienne après nettoyage par Nadifa Propreté","Canapé beige bouclette · méridienne"),
  ("canape-angle5-coin-avant","canape-angle5-coin-apres","Coin d'un canapé d'angle 5 places gris avant nettoyage : auréoles sur les assises et le dossier","Le même coin après nettoyage par Nadifa Propreté","Canapé d'angle 5 places gris · coin"),
  ("canape-angle5-2places-avant","canape-angle5-2places-apres","Deux places d'un canapé d'angle gris avant nettoyage : auréoles sur les assises et l'accoudoir","Les mêmes places après nettoyage par Nadifa Propreté","Canapé d'angle 5 places gris · deux places"),
-] + RESULTATS_CANAPE
+ ("canape-marine-meridienne-avant","canape-marine-meridienne-apres","Méridienne d'un canapé bleu marine avant nettoyage : auréoles sur toute l'assise","La même méridienne après nettoyage par Nadifa Propreté","Canapé bleu marine · méridienne"),
+ ("canape-beige-avant","canape-beige-apres","Canapé d'angle beige en bouclette avant nettoyage : grandes auréoles sur les assises","Le même canapé beige après nettoyage par Nadifa Propreté","Canapé beige bouclette · vue d'ensemble"),
+ ("canape-geant-meridienne-avant","canape-geant-meridienne-apres","Grand canapé d'angle gris avant nettoyage : assises et méridienne ternies et marquées","Le même canapé d'angle après nettoyage par Nadifa Propreté","Grand canapé d'angle gris · vue d'ensemble"),
+ ("canape-geant-dessus-avant","canape-geant-dessus-apres","Méridienne d'un grand canapé d'angle gris vue de dessus, avant nettoyage : traces sombres sur l'assise","La même méridienne après nettoyage par Nadifa Propreté","Grand canapé d'angle gris · méridienne"),
+ ("canape-avant","canape-apres","Accoudoir d'un canapé en tissu gris clair taché, avant nettoyage","Le même accoudoir après nettoyage par Nadifa Propreté : la tache a disparu","Canapé gris clair · tache sur l'accoudoir"),
+ ("canape-angle-meridienne-avant","canape-angle-meridienne-apres","Méridienne d'un canapé d'angle gris avant nettoyage : grandes auréoles sur le tissu","La même méridienne après nettoyage par Nadifa Propreté","Canapé d'angle gris · méridienne"),
+ ("canape-angle-assise-avant","canape-angle-assise-apres","Assise d'un canapé d'angle gris avant nettoyage : auréoles sur le tissu","Assise du même canapé d'angle après nettoyage par Nadifa Propreté","Canapé d'angle gris · assise"),
+]
 
 # Avant/après à la place d'une photo carrée dans un bloc de prestation (page Particuliers).
 TAILLE_BLOC = "(max-width: 900px) 100vw, 40vw"
 
-def carrousel_canapes(resultats=RESULTATS_CANAPE):
-    cartes = "".join(avant_apres(*resultat) for resultat in resultats)
+def carrousel_canapes():
+    cartes = "".join(avant_apres(*resultat) for resultat in RESULTATS_CANAPE)
     return f'''<div class="ba-carrousel">
       <div class="ba-fleches" hidden>
         <button type="button" class="ba-fleche ba-prev" aria-label="Résultat précédent">{ICON["prev"]}</button>
@@ -358,7 +350,8 @@ def carrousel_canapes(resultats=RESULTATS_CANAPE):
 # Un avis coupé s'arrête à la fin d'une phrase. Dates au mois près, lues sur Google (qui n'affiche pas le jour) :
 # (nom, prestation citée dans l'avis ou "", texte, mois de l'avis, mois de la prestation lu sur Google (« Visité en … »),
 # avis modifié par son auteur, extrait). « Google ne vérifie pas les avis » : mention lue sur la fiche Google Maps de Nadifa.
-# Le Code de la consommation (art. D111-10) demande, près des avis : contrôle ou non, date de l'avis et de la prestation, ordre de classement.
+# Le Code de la consommation demande, près des avis : contrôle ou non, date de l'avis et de la prestation, ordre de classement.
+# Choix d'Ibrahim : ni ces dates ni cette mention ne sont affichées sur le site ; il en accepte le risque légal. Les dates restent notées ici.
 AVIS = [
  ("Miski B.","Nettoyage canapé","Je suis très satisfait de la prestation réalisée par Nadifa Propriété pour le nettoyage de mon canapé. Le travail a été effectué avec sérieux et professionnalisme. Le résultat est à la hauteur de mes attentes. Je tiens à souligner la qualité de son travail ainsi que son efficacité. Je recommande ses services sans hésitation.","décembre 2026","décembre 2026",False,False),
  ("Marya G.","","Parfait , très bon nettoyage , la personne est professionnelle et très sympathique je le conseille, encore une fois merci","décembre 2026","décembre 2026",False,False),
@@ -384,18 +377,13 @@ AVIS = [
  ("Madison V.","Nettoyage intérieur voiture","Nettoyage professionnel, personne très sérieuse qui a littéralement changer notre voiture\n\nLa voiture était dans un état catastrophique,\nje ne la reconnaît plus du tout !\nOn se sens mieux dans notre voiture et c’est maintenant devenue beaucoup plus agréable de conduire et d’être dedans .","septembre 2026","septembre 2026",False,False),
  ("Abdul M.","Nettoyage intérieur voiture","J’ai fait nettoyer l’intérieur de ma voiture pro (une Sandero Stepway qui vit sur les chantiers…) par Nadifa Propreté. Honnêtement, je ne pensais pas qu’elle reviendrait comme ça.\n\nLes tapis étaient pleins de débris, la planche de bord grise de poussière, et surtout j’avais des taches sur les sièges que je n’arrivais pas à faire partir malgré plusieurs essais.\n\nTout est parti.","septembre 2026","septembre 2026",False,True),
 ]
-AVIS_MENTION = ("Avis recopiés mot pour mot depuis notre fiche Google (un extrait s'arrête à la fin d'une phrase), avec leur date au mois près. "
-                "Classement par date de publication : du plus récent au plus ancien, sur la première ligne puis sur la seconde. "
-                "Nous ne contrôlons pas ces avis, et Google indique ne pas les vérifier. Aucune contrepartie n'est offerte en échange d'un avis.")
-
 def avis_html(nom, prestation, texte, mois_avis, mois_prestation, modifie, extrait):
+    """Les dates et les marques « modifié » / « extrait » restent notées dans AVIS, mais ne sont plus affichées (voir plus haut)."""
     texte = html.escape(texte, quote=False).replace("\n", "<br>")
     quoi = f" · {prestation}" if prestation else ""
-    date = f"{'Extrait de l’avis' if extrait else 'Avis'} Google {'modifié en' if modifie else 'de'} {mois_avis} · prestation de {mois_prestation}"
     return f'''<blockquote class="review">
             <p>« {texte} »</p>
             <footer>{nom}{quoi}</footer>
-            <p class="review-date">{date}</p>
           </blockquote>'''
 
 def avis_rangee(avis, etiquette, inverse=False):
@@ -475,7 +463,6 @@ def page_index():
     </div>
     {avis_rangee(AVIS[:moitie], "Avis clients, les plus récents")}
     {avis_rangee(AVIS[moitie:], "Avis clients, les plus anciens", inverse=True)}
-    <p class="center small muted avis-mention">{AVIS_MENTION}</p>
     <p class="center"><a class="btn btn-secondary" href="{GBP}" target="_blank" rel="noopener">Lire les avis sur Google</a></p>
   </div>
 </section>
@@ -528,22 +515,22 @@ def page_services():
   <div class="wrap">
     <p class="eyebrow">Services</p>
     <h1>Nos services de nettoyage à domicile à Toulouse</h1>
-    <p class="lead">Envoyez une photo sur WhatsApp : on vous rappelle rapidement avec le tarif exact. {DEPLACEMENT_COURT}</p>
+    <p class="lead">Envoyez une photo sur WhatsApp : on vous rappelle rapidement avec le tarif exact.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="{WA_DEVIS}" target="_blank" rel="noopener">{ICON["wa"]} Obtenir mon tarif</a>
       <a class="btn btn-ghost" href="reservation.html">Réserver un créneau</a>
     </div>
     <ul class="hero-proof">
       <li>{ICON["check"]} Intervention sous 48 h</li>
-      <li>{ICON["check"]} Sec en quelques heures</li>
+      <li>{ICON["check"]} Déplacement gratuit à 10 km</li>
       <li>{ICON["check"]} Avis Google 5/5</li>
     </ul>
   </div>
 </section>
 
 <section class="section" id="canapes">
-  <div class="wrap service-block">
-    <div class="service-media">{avant_apres("canape-marine-avant", "canape-marine-apres", "Grand canapé bleu marine avant nettoyage : assises et méridienne couvertes d'auréoles", "Le même canapé bleu marine après nettoyage à domicile par Nadifa Propreté", "Canapé bleu marine · auréoles", sizes=TAILLE_BLOC, w=1400, h=1400)}</div>
+  <div class="wrap service-block bloc-prix">
+    <div class="service-media">{avant_apres("canape-marine-avant", "canape-marine-apres", "Grand canapé bleu marine avant nettoyage : assises et méridienne couvertes d'auréoles", "Le même canapé bleu marine après nettoyage à domicile par Nadifa Propreté", sizes=TAILLE_BLOC, w=1400, h=1400)}</div>
     <div class="service-text">
       <span class="icon">{ICON["sofa"]}</span>
       <h2>Canapés et fauteuils</h2>
@@ -561,8 +548,8 @@ def page_services():
 </section>
 
 <section class="section section-alt" id="tapis">
-  <div class="wrap service-block reverse">
-    <div class="service-media">{avant_apres("tapis-rond-avant", "tapis-rond-apres", "Tapis rond bleu avant nettoyage : couleur ternie, traces et poussière", "Le même tapis rond bleu après nettoyage à domicile par Nadifa Propreté : couleur ravivée", "Tapis rond bleu", sizes=TAILLE_BLOC, w=1400, h=1400)}</div>
+  <div class="wrap service-block bloc-prix reverse">
+    <div class="service-media">{avant_apres("tapis-rond-avant", "tapis-rond-apres", "Tapis rond bleu avant nettoyage : couleur ternie, traces et poussière", "Le même tapis rond bleu après nettoyage à domicile par Nadifa Propreté : couleur ravivée", sizes=TAILLE_BLOC, w=1400, h=1400)}</div>
     <div class="service-text">
       <span class="icon">{ICON["rug"]}</span>
       <h2>Tapis et moquettes</h2>
@@ -576,7 +563,7 @@ def page_services():
 </section>
 
 <section class="section" id="matelas">
-  <div class="wrap service-block">
+  <div class="wrap service-block bloc-prix">
     <div class="service-media">{picture("matelas","Illustration : aspirateur sur un matelas blanc", sizes="(max-width: 900px) 100vw, 40vw", w=1024, h=1024)}</div>
     <div class="service-text">
       <span class="icon">{ICON["bed"]}</span>
@@ -592,7 +579,7 @@ def page_services():
 </section>
 
 <section class="section section-alt" id="voiture">
-  <div class="wrap service-block reverse">
+  <div class="wrap service-block bloc-prix reverse">
     <div class="service-media">{picture("voiture-207","Intérieur d'une Peugeot 207 après nettoyage par Nadifa Propreté : tableau de bord, siège et moquette", sizes="(max-width: 900px) 100vw, 40vw", w=1024, h=1024)}</div>
     <div class="service-text">
       <span class="icon">{ICON["car"]}</span>
@@ -1032,7 +1019,7 @@ def page_service(d):
       <p class="eyebrow">Avant / après</p>
       <h2>Nos résultats sur des canapés</h2>
     </div>
-    {carrousel_canapes(RESULTATS_CANAPE_PAGE)}
+    {carrousel_canapes()}
   </div>
 </section>
 '''
@@ -1749,9 +1736,7 @@ a.card-body{text-decoration:none;color:inherit}
 .reviews-band.is-moving .reviews-track{animation:reviews-scroll var(--duree,50s) linear infinite}
 .reviews-band.reviews-inverse.is-moving .reviews-track{animation-direction:reverse}
 #avis .reviews-carousel{margin-bottom:1rem}
-.review-date{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}
-.reviews-track .review>p:first-child{flex:1}
-.avis-mention{max-width:760px;margin-inline:auto}
+.reviews-track .review>p:first-child{margin-block:auto}
 .reviews-carousel:focus-within .reviews-band.is-moving .reviews-track{animation-play-state:paused}
 @media (hover:hover){.reviews-carousel:hover .reviews-band.is-moving .reviews-track{animation-play-state:paused}}
 @keyframes reviews-scroll{to{transform:translateX(-50%)}}
@@ -1837,6 +1822,15 @@ details p{margin:0 0 1.1rem;color:var(--muted)}
 .pricelist .muted{display:block;font-size:.92rem}
 .price{font-weight:800;color:var(--ink);font-size:1.15rem;white-space:nowrap}
 @media (max-width:860px){.service-block{grid-template-columns:1fr;gap:1.6rem}.service-block.reverse .service-media{order:0}}
+/* Page Particuliers, sur téléphone : titre et texte, puis la photo (ou l'avant/après), puis les prix. */
+@media (max-width:860px){
+.bloc-prix{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.bloc-prix .icon{align-self:flex-start}
+.bloc-prix .service-text{display:contents}
+.bloc-prix .service-text>*{order:1}
+.bloc-prix .service-media,.bloc-prix.reverse .service-media{order:2;margin:.4rem 0 1.4rem}
+.bloc-prix .pricelist,.bloc-prix .pricelist~*{order:3}
+}
 
 /* form */
 .grid-form{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem;align-items:start}

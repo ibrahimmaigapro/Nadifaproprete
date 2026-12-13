@@ -206,9 +206,7 @@ a.card-body{text-decoration:none;color:inherit}
 .reviews-band.is-moving .reviews-track{animation:reviews-scroll var(--duree,50s) linear infinite}
 .reviews-band.reviews-inverse.is-moving .reviews-track{animation-direction:reverse}
 #avis .reviews-carousel{margin-bottom:1rem}
-.review-date{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}
-.reviews-track .review>p:first-child{flex:1}
-.avis-mention{max-width:760px;margin-inline:auto}
+.reviews-track .review>p:first-child{margin-block:auto}
 .reviews-carousel:focus-within .reviews-band.is-moving .reviews-track{animation-play-state:paused}
 @media (hover:hover){.reviews-carousel:hover .reviews-band.is-moving .reviews-track{animation-play-state:paused}}
 @keyframes reviews-scroll{to{transform:translateX(-50%)}}
@@ -294,6 +292,15 @@ details p{margin:0 0 1.1rem;color:var(--muted)}
 .pricelist .muted{display:block;font-size:.92rem}
 .price{font-weight:800;color:var(--ink);font-size:1.15rem;white-space:nowrap}
 @media (max-width:860px){.service-block{grid-template-columns:1fr;gap:1.6rem}.service-block.reverse .service-media{order:0}}
+/* Page Particuliers, sur téléphone : titre et texte, puis la photo (ou l'avant/après), puis les prix. */
+@media (max-width:860px){
+.bloc-prix{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.bloc-prix .icon{align-self:flex-start}
+.bloc-prix .service-text{display:contents}
+.bloc-prix .service-text>*{order:1}
+.bloc-prix .service-media,.bloc-prix.reverse .service-media{order:2;margin:.4rem 0 1.4rem}
+.bloc-prix .pricelist,.bloc-prix .pricelist~*{order:3}
+}
 
 /* form */
 .grid-form{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem;align-items:start}
