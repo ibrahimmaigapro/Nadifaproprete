@@ -340,40 +340,42 @@ def carrousel_canapes():
 # ---------- AVIS GOOGLE ----------
 # Vrais avis de la fiche Google, recopiés mot pour mot (sans les emojis), signés prénom + initiale, du plus récent au plus ancien.
 # Un avis coupé s'arrête à la fin d'une phrase. Dates au mois près, lues sur Google (qui n'affiche pas le jour) :
-# (nom, prestation citée dans l'avis ou "", texte, mois de l'avis, mois de la prestation, avis modifié par son auteur).
+# (nom, prestation citée dans l'avis ou "", texte, mois de l'avis, mois de la prestation lu sur Google (« Visité en … »),
+# avis modifié par son auteur, extrait). « Google ne vérifie pas les avis » : mention lue sur la fiche Google Maps de Nadifa.
 # Le Code de la consommation (art. D111-10) demande, près des avis : contrôle ou non, date de l'avis et de la prestation, ordre de classement.
 AVIS = [
- ("Miski B.","Nettoyage canapé","Je suis très satisfait de la prestation réalisée par Nadifa Propriété pour le nettoyage de mon canapé. Le travail a été effectué avec sérieux et professionnalisme. Le résultat est à la hauteur de mes attentes. Je tiens à souligner la qualité de son travail ainsi que son efficacité. Je recommande ses services sans hésitation.","décembre 2026","décembre 2026",False),
- ("Marya G.","","Parfait , très bon nettoyage , la personne est professionnelle et très sympathique je le conseille, encore une fois merci","décembre 2026","décembre 2026",False),
- ("Mohamed T.","","Exellent travaille,exellent service","décembre 2026","décembre 2026",False),
- ("Majid S.","","Très belle expérience avec la société Nadifa propreté, ponctuelle,très professionnel, gentillesse.","décembre 2026","décembre 2026",False),
- ("Reda D.","Nettoyage canapé","Super prestation ! Mon canapé est comme neuf, les taches ont complètement disparu. Travail soigné, ponctuel et prix correct. Je recommande vivement !","décembre 2026","novembre 2026",False),
- ("Khamphay S.","","Très professionnel et excellent travail je recommande.","novembre 2026","novembre 2026",False),
- ("Karine C.","","Très professionnel, je suis ravie","novembre 2026","novembre 2026",False),
- ("Mariama B.","","Je suis très contente de son travail et je vous le recommande","novembre 2026","novembre 2026",False),
- ("Carla D.","Nettoyage canapé","Parfait le canapé était vraiment sale beaucoup de feutre en plus qu’on voit pas sur les photos il est ressorti vraiment nickel neuf limite je suis trop contente je recommande super sympas en plus c’est agréable ce genre de professionnalisme !","novembre 2026","novembre 2026",False),
- ("Peggy O.","Nettoyage canapé","Je suis hyper satisfaite, suite au nettoyage de mon canapé acheté il y a 2 ans et jamais nettoyé : j'ai retrouvé un canapé neuf. Vraiment très ravie, en plus le prestataire est très regardant sur les détails","novembre 2026","novembre 2026",False),
- ("Mabinty T.","Nettoyage canapé","Je suis très très contente du nettoyage de mon canapé qui était dans un état compliqué , et maintenant il est tout propre , franchement merci à la personne qui est venu très professionnel, impliqué, et gentille , merci encore , je recommande vivement , n’hésitez pas.","novembre 2026","novembre 2026",False),
- ("Jean L.","Nettoyage canapé","Très contente du résultat ! Mon canapé est ressorti tout propre, comme neuf. Travail soigné, personne sympathique et professionnelle. Je recommande sans hésiter, n’hésitez pas à faire appel à ses services !","novembre 2026","novembre 2026",False),
- ("Zoulikha E.","","Travail soigné et professionnel, personnel très agréable ponctuelle et à l'écoute. Je recommande ses services !","novembre 2026","novembre 2026",False),
- ("Priscilla P.","","Je recommande vivement Nadifa Propreté ! Une personne très gentille, professionnelle et à l’écoute, qui prend le temps d’expliquer les choses. Il est ponctuelle, sérieux et particulièrement rigoureux dans son travail. Les prestations de nettoyage sont réalisées avec soin et efficacité. Un service de qualité, je recommande sans hésitation Nadifa Propreté !!!","novembre 2026","novembre 2026",False),
- ("Zohra K.","Nettoyage canapé","Je tenais à remercier la personne qui est venu aujourd’hui pour nettoyer mon canapé, il est très professionnel à l’écoute, je le recommande fortement. Et hâte de le revoir pour ma voiture. Merci encore tu es au top","novembre 2026","novembre 2026",False),
- ("Chermika B.","Nettoyage tapis","Je suis très satisfaite du nettoyage de mon tapis.\nTout était top. N’hésiter pas à le contacter si vous avez besoin. Vous ne serez pas déçu.","novembre 2026","novembre 2026",False),
- ("Aicha B.","Nettoyage canapé","Je ne m’attendais pas a ce résultât , je suis assez choqué du rendu mon canapé est comme neuf , le monsieur qui est venu est très professionnel et gentil , je le recommande vivement","novembre 2026","novembre 2026",False),
- ("Hakim B.","","Personne consciencieusement et appliquée . Très aimable. Du travail de pro . je recommande.","novembre 2026","octobre 2026",False),
- ("Joyce D.","Nettoyage matelas","J’ai fais appel à Nadifa propreté pour le nettoyage de mon matelas , le résultat est très bien , impeccable !","novembre 2026","octobre 2026",False),
- ("Sam K.","Nettoyage intérieur voiture","Très bon travail, le nettoyage est propre, rapide et sans oublier la politesse qui va avec, j’ai l’impression de de récupérer ma 207 neuve . Je recommande !","octobre 2026","septembre 2026",True),
- ("Abu H.","Nettoyage intérieur voiture","J’ai fait appel à Nadifa Propreté pour le nettoyage de mon véhicule à Toulouse. Je suis satisfait du résultat : le travail a été fait avec soin et ma voiture m’a été rendue propre. Je recommande cette entreprise à ceux qui cherchent un service de nettoyage automobile sérieux à Toulouse.","octobre 2026","septembre 2026",False),
- ("Madison V.","Nettoyage intérieur voiture","Nettoyage professionnel, personne très sérieuse qui a littéralement changer notre voiture\n\nLa voiture était dans un état catastrophique,\nje ne la reconnaît plus du tout !\nOn se sens mieux dans notre voiture et c’est maintenant devenue beaucoup plus agréable de conduire et d’être dedans .","septembre 2026","septembre 2026",False),
- ("Abdul M.","Nettoyage intérieur voiture","J’ai fait nettoyer l’intérieur de ma voiture pro (une Sandero Stepway qui vit sur les chantiers…) par Nadifa Propreté. Honnêtement, je ne pensais pas qu’elle reviendrait comme ça.\n\nLes tapis étaient pleins de débris, la planche de bord grise de poussière, et surtout j’avais des taches sur les sièges que je n’arrivais pas à faire partir malgré plusieurs essais.\n\nTout est parti. Sièges nickel, moquettes comme neuves, même les aérateurs et les rainures autour du levier de vitesses sont propres. Petit plus qui m’a plu : le film de protection sur le volant quand j’ai récupéré la voiture.\n\nTravail propre et efficace, parfait pour mes déplacements chez les clients. Je recommande, et je referai appel à vous pour l’entretien régulier.\n\nUn grand merci !!!","septembre 2026","septembre 2026",False),
+ ("Miski B.","Nettoyage canapé","Je suis très satisfait de la prestation réalisée par Nadifa Propriété pour le nettoyage de mon canapé. Le travail a été effectué avec sérieux et professionnalisme. Le résultat est à la hauteur de mes attentes. Je tiens à souligner la qualité de son travail ainsi que son efficacité. Je recommande ses services sans hésitation.","décembre 2026","décembre 2026",False,False),
+ ("Marya G.","","Parfait , très bon nettoyage , la personne est professionnelle et très sympathique je le conseille, encore une fois merci","décembre 2026","décembre 2026",False,False),
+ ("Mohamed T.","","Exellent travaille,exellent service","décembre 2026","décembre 2026",False,False),
+ ("Majid S.","","Très belle expérience avec la société Nadifa propreté, ponctuelle,très professionnel, gentillesse.","décembre 2026","décembre 2026",False,True),
+ ("Reda D.","Nettoyage canapé","Super prestation ! Mon canapé est comme neuf, les taches ont complètement disparu. Travail soigné, ponctuel et prix correct. Je recommande vivement !","décembre 2026","novembre 2026",False,False),
+ ("Khamphay S.","","Très professionnel et excellent travail je recommande.","novembre 2026","novembre 2026",False,False),
+ ("Karine C.","","Très professionnel, je suis ravie","novembre 2026","novembre 2026",False,False),
+ ("Mariama B.","","Je suis très contente de son travail et je vous le recommande","novembre 2026","novembre 2026",False,False),
+ ("Carla D.","Nettoyage canapé","Parfait le canapé était vraiment sale beaucoup de feutre en plus qu’on voit pas sur les photos il est ressorti vraiment nickel neuf limite je suis trop contente je recommande super sympas en plus c’est agréable ce genre de professionnalisme !","novembre 2026","novembre 2026",False,False),
+ ("Peggy O.","Nettoyage canapé","Je suis hyper satisfaite, suite au nettoyage de mon canapé acheté il y a 2 ans et jamais nettoyé : j'ai retrouvé un canapé neuf. Vraiment très ravie, en plus le prestataire est très regardant sur les détails","novembre 2026","novembre 2026",False,False),
+ ("Mabinty T.","Nettoyage canapé","Je suis très très contente du nettoyage de mon canapé qui était dans un état compliqué , et maintenant il est tout propre , franchement merci à la personne qui est venu très professionnel, impliqué, et gentille , merci encore , je recommande vivement , n’hésitez pas.","novembre 2026","novembre 2026",False,False),
+ ("Jean L.","Nettoyage canapé","Très contente du résultat ! Mon canapé est ressorti tout propre, comme neuf. Travail soigné, personne sympathique et professionnelle. Je recommande sans hésiter, n’hésitez pas à faire appel à ses services !","novembre 2026","novembre 2026",False,False),
+ ("Zoulikha E.","","Travail soigné et professionnel, personnel très agréable ponctuelle et à l'écoute. Je recommande ses services !","novembre 2026","novembre 2026",False,False),
+ ("Priscilla P.","","Je recommande vivement Nadifa Propreté ! Une personne très gentille, professionnelle et à l’écoute, qui prend le temps d’expliquer les choses. Il est ponctuelle, sérieux et particulièrement rigoureux dans son travail. Les prestations de nettoyage sont réalisées avec soin et efficacité. Un service de qualité, je recommande sans hésitation Nadifa Propreté !!!","novembre 2026","novembre 2026",False,False),
+ ("Zohra K.","Nettoyage canapé","Je tenais à remercier la personne qui est venu aujourd’hui pour nettoyer mon canapé, il est très professionnel à l’écoute, je le recommande fortement. Et hâte de le revoir pour ma voiture. Merci encore tu es au top","novembre 2026","novembre 2026",False,False),
+ ("Chermika B.","Nettoyage tapis","Je suis très satisfaite du nettoyage de mon tapis.\nTout était top. N’hésiter pas à le contacter si vous avez besoin. Vous ne serez pas déçu.","novembre 2026","novembre 2026",False,False),
+ ("Aicha B.","Nettoyage canapé","Je ne m’attendais pas a ce résultât , je suis assez choqué du rendu mon canapé est comme neuf , le monsieur qui est venu est très professionnel et gentil , je le recommande vivement","novembre 2026","novembre 2026",False,False),
+ ("Hakim B.","","Personne consciencieusement et appliquée . Très aimable. Du travail de pro . je recommande.","novembre 2026","octobre 2026",False,False),
+ ("Joyce D.","Nettoyage matelas","J’ai fais appel à Nadifa propreté pour le nettoyage de mon matelas , le résultat est très bien , impeccable !","novembre 2026","octobre 2026",False,False),
+ ("Sam K.","Nettoyage intérieur voiture","Très bon travail, le nettoyage est propre, rapide et sans oublier la politesse qui va avec, j’ai l’impression de de récupérer ma 207 neuve . Je recommande !","octobre 2026","septembre 2026",True,False),
+ ("Abu H.","Nettoyage intérieur voiture","J’ai fait appel à Nadifa Propreté pour le nettoyage de mon véhicule à Toulouse. Je suis satisfait du résultat : le travail a été fait avec soin et ma voiture m’a été rendue propre. Je recommande cette entreprise à ceux qui cherchent un service de nettoyage automobile sérieux à Toulouse.","octobre 2026","septembre 2026",False,False),
+ ("Madison V.","Nettoyage intérieur voiture","Nettoyage professionnel, personne très sérieuse qui a littéralement changer notre voiture\n\nLa voiture était dans un état catastrophique,\nje ne la reconnaît plus du tout !\nOn se sens mieux dans notre voiture et c’est maintenant devenue beaucoup plus agréable de conduire et d’être dedans .","septembre 2026","septembre 2026",False,False),
+ ("Abdul M.","Nettoyage intérieur voiture","J’ai fait nettoyer l’intérieur de ma voiture pro (une Sandero Stepway qui vit sur les chantiers…) par Nadifa Propreté. Honnêtement, je ne pensais pas qu’elle reviendrait comme ça.\n\nLes tapis étaient pleins de débris, la planche de bord grise de poussière, et surtout j’avais des taches sur les sièges que je n’arrivais pas à faire partir malgré plusieurs essais.\n\nTout est parti.","septembre 2026","septembre 2026",False,True),
 ]
-AVIS_MENTION = ("Avis recopiés mot pour mot depuis notre fiche Google, du plus récent au plus ancien, avec leur date au mois près. "
-                "Nous ne les contrôlons pas, et Google indique ne pas vérifier les avis. Aucune contrepartie n'est offerte en échange d'un avis.")
+AVIS_MENTION = ("Avis recopiés mot pour mot depuis notre fiche Google (un extrait s'arrête à la fin d'une phrase), avec leur date au mois près. "
+                "Classement par date de publication : du plus récent au plus ancien, sur la première ligne puis sur la seconde. "
+                "Nous ne contrôlons pas ces avis, et Google indique ne pas les vérifier. Aucune contrepartie n'est offerte en échange d'un avis.")
 
-def avis_html(nom, prestation, texte, mois_avis, mois_prestation, modifie):
+def avis_html(nom, prestation, texte, mois_avis, mois_prestation, modifie, extrait):
     texte = html.escape(texte, quote=False).replace("\n", "<br>")
     quoi = f" · {prestation}" if prestation else ""
-    date = f"Avis Google {'modifié en' if modifie else 'de'} {mois_avis} · prestation de {mois_prestation}"
+    date = f"{'Extrait de l’avis' if extrait else 'Avis'} Google {'modifié en' if modifie else 'de'} {mois_avis} · prestation de {mois_prestation}"
     return f'''<blockquote class="review">
             <p>« {texte} »</p>
             <footer>{nom}{quoi}</footer>
@@ -401,11 +403,18 @@ def carte_public(titre, lien, img, alt, w, h, lignes, bouton):
     return f'''<a class="card carte-public" href="{lien}">
       <div class="card-media">{picture(img, alt, sizes="(max-width: 760px) 100vw, 50vw", eager=True, w=w, h=h)}</div>
       <div class="card-body">
-        <h2>{titre}</h2>
+        <p class="carte-public-titre">{titre}</p>
         <ul class="liste-public">{items}</ul>
         <span class="link-more">{bouton}</span>
       </div>
     </a>'''
+
+ETAPES_ACCUEIL = [
+    ("Une photo ou une visite","Envoyez une photo sur WhatsApp ou appelez-nous. Pour des locaux ou un grand logement, nous venons voir sur place."),
+    ("Un devis gratuit","On vous rappelle rapidement avec votre devis. Il ne vous engage à rien."),
+    ("L'intervention","Chez vous ou dans vos locaux, tous les jours sauf le vendredi, de 7 h à 22 h 30."),
+    ("Le règlement","Un particulier règle à la fin de l'intervention. Une entreprise règle à réception de la facture."),
+]
 
 def page_index():
     h = head("Entreprise de nettoyage à Toulouse | Nadifa Propreté",
@@ -459,12 +468,7 @@ def page_index():
       <p class="eyebrow">Simple et rapide</p>
       <h2>Comment ça se passe</h2>
     </div>
-    <ol class="steps">
-      <li><span class="step-num">1</span><h3>Une photo ou une visite</h3><p>Envoyez une photo sur WhatsApp ou appelez-nous. Pour des locaux ou un grand logement, nous venons voir sur place.</p></li>
-      <li><span class="step-num">2</span><h3>Un devis gratuit</h3><p>On vous rappelle rapidement avec votre devis. Il ne vous engage à rien.</p></li>
-      <li><span class="step-num">3</span><h3>L'intervention</h3><p>Chez vous ou dans vos locaux, tous les jours sauf le vendredi, de 7 h à 22 h 30.</p></li>
-      <li><span class="step-num">4</span><h3>Le règlement</h3><p>Un particulier règle à la fin de l'intervention. Une entreprise règle à réception de la facture.</p></li>
-    </ol>
+    <ol class="steps">{etapes_pros(ETAPES_ACCUEIL)}</ol>
   </div>
 </section>
 
@@ -500,14 +504,7 @@ def page_services():
              "Nettoyage à domicile à Toulouse : intérieur de voiture dès 50 €, canapés, fauteuils, matelas, tapis et moquettes. Devis sur photo avant l'intervention.",
              "services.html", extra=breadcrumb("Services","services.html"))
     # Les pages ouvertes aussi aux particuliers (vitres, fin de chantier, déménagement) : mêmes pages que côté Professionnels.
-    cartes_aussi = "".join(f'''<a class="card service-card" href="{d["path"]}">
-      <div class="card-media">{picture(d["hero_img"], d["hero_alt"], sizes="(max-width: 520px) 100vw, (max-width: 980px) 50vw, 33vw", w=1400, h=700)}</div>
-      <div class="card-body">
-        <h3>{d["label"]}</h3>
-        <p>{d.get("card_particuliers", d["card"])}</p>
-        <span class="link-more">Voir la prestation</span>
-      </div>
-    </a>''' for d in PRO_PAGES if d.get("particuliers"))
+    cartes_particuliers = "".join(carte_pro(d, d.get("card_particuliers", d["card"])) for d in PRO_PAGES if d.get("particuliers"))
     body = f'''
 <section class="page-head">
   <div class="wrap">
@@ -599,7 +596,7 @@ def page_services():
       <h2>Vitres, fin de chantier et déménagement</h2>
       <p class="muted">Devis gratuit, sur photos ou après visite.</p>
     </div>
-    <div class="grid-3 cartes-pros">{cartes_aussi}</div>
+    <div class="grid-3 cartes-pros">{cartes_particuliers}</div>
   </div>
 </section>
 
@@ -610,7 +607,7 @@ def page_services():
       <h2>Comment ça se passe</h2>
     </div>
     <ol class="steps">
-      <li><span class="step-num">1</span><h3>Vous envoyez une photo</h3><p>Sur WhatsApp ou par téléphone, décrivez ce qu'il faut nettoyer. On vous rappelle rapidement avec un prix fixe.</p></li>
+      <li><span class="step-num">1</span><h3>Vous envoyez une photo</h3><p>Sur WhatsApp ou par téléphone, décrivez ce qu'il faut nettoyer. On vous rappelle rapidement avec votre devis.</p></li>
       <li><span class="step-num">2</span><h3>On fixe un créneau</h3><p>Généralement sous 48 h, tous les jours sauf le vendredi, de 7 h à 22 h 30, à l'heure qui vous arrange.</p></li>
       <li><span class="step-num">3</span><h3>Nettoyage à domicile</h3><p>Pré-traitement des taches, injection-extraction, finitions. Comptez 45 min à 2 h selon la prestation.</p></li>
       <li><span class="step-num">4</span><h3>Vous profitez</h3><p>Le textile est sec en quelques heures. Vous réglez après l'intervention.</p></li>
@@ -1137,10 +1134,10 @@ PRO_PAGES = [
       lead="Vitrines de commerce, cloisons de bureaux, fenêtres et baies vitrées de maison : nous les nettoyons des deux côtés, pour les professionnels comme pour les particuliers. Devis gratuit, sur photos ou après visite.",
       card="Vitrines, portes vitrées, baies et cloisons, côté rue et côté intérieur, y compris en hauteur.",
       card_particuliers="Fenêtres et baies vitrées de votre maison ou de votre appartement, des deux côtés, y compris en hauteur.",
-      pourquoi_titre="Pourquoi faire nettoyer vos vitrines",
-      pourquoi=[("spark","La première chose que voit un client","Une vitrine nette donne envie d'entrer. Des traces de pluie ou de doigts donnent l'impression inverse, avant même que le client pousse la porte."),
-                ("window","Plus de lumière dans vos locaux","Des vitres sales retiennent une partie de la lumière du jour. Propres, elles éclairent mieux la boutique, le cabinet ou le bureau."),
-                ("clock","Du temps rendu à votre équipe","Plus besoin de sortir l'escabeau et le seau entre deux clients. Nous passons à un rythme fixé avec vous.")],
+      pourquoi_titre="Pourquoi faire nettoyer vos vitres",
+      pourquoi=[("spark","La première chose que l'on voit","Une vitrine ou une baie vitrée nette se remarque tout de suite. Des traces de pluie ou de doigts donnent l'impression inverse."),
+                ("window","Plus de lumière","Des vitres sales retiennent une partie de la lumière du jour. Propres, elles éclairent mieux la maison, la boutique ou le bureau."),
+                ("clock","Du temps gagné, sans escabeau","Plus besoin de sortir l'escabeau et le seau : nous nous chargeons aussi des vitres en hauteur, une fois ou à un rythme fixé avec vous.")],
       included=["Vitrines et portes vitrées, côté rue et côté intérieur","Baies vitrées, fenêtres et cloisons vitrées des bureaux","Fenêtres et baies vitrées de maison ou d'appartement","Vitres en hauteur, à la perche","Encadrements et rebords essuyés","Traces de doigts autour des poignées","Passage ponctuel ou régulier, à un rythme fixé avec vous"],
       a_savoir=["Le nettoyage n'efface ni une rayure, ni un verre piqué.",
                 "Des traces de peinture, de plâtre ou de ciment laissées par des travaux se regardent à la visite : c'est un <a href=\"nettoyage-fin-de-chantier-toulouse.html\">nettoyage de fin de chantier</a>, un autre travail qu'un nettoyage courant."],
@@ -1150,7 +1147,7 @@ PRO_PAGES = [
            ("Venez-vous avec le matériel ?","Oui, nous venons avec notre matériel et nos produits. Vous n'avez rien à prévoir ni à acheter."),
            ("Faut-il signer un contrat ?","Pour un passage régulier, oui : un contrat écrit fixe le rythme, les vitres à faire et le prix, avec une facture par mois. Pour un passage ponctuel, le devis suffit."),
            ("Je suis un particulier, intervenez-vous aussi ?","Oui : fenêtres et baies vitrées de votre maison ou de votre appartement. Envoyez quelques photos sur WhatsApp pour recevoir votre devis gratuit. Vous payez le jour de l'intervention, à la fin, en espèces ou par virement."),
-           ("Combien coûte le nettoyage des vitres ?","Le prix dépend du nombre de vitres, de leur taille, de la hauteur et du rythme des passages. Il est fixé dans le devis gratuit, sur photos ou après la visite, et c'est celui que vous payez.")]),
+           ("Combien coûte le nettoyage des vitres ?","Le prix dépend du nombre de vitres, de leur taille, de la hauteur et du rythme des passages. Il est fixé dans le devis gratuit, sur photos ou après la visite.")]),
  dict(path="menage-bureaux-toulouse.html", label="Ménage de bureaux", crumb="Ménage de bureaux",
       sujet_wa="le ménage de nos bureaux", stype="Nettoyage de bureaux",
       hero_img="pro-bureaux-hero", hero_alt="Illustration : bureaux lumineux avec cloisons vitrées et parquet clair",
@@ -1271,9 +1268,20 @@ PRO_PAGES = [
            ("Comment avoir un devis ?","Envoyez quelques photos des pièces sur WhatsApp : on vous rappelle rapidement avec votre devis gratuit. Pour un grand logement, nous venons le visiter avant de chiffrer."),
            ("Quand faut-il nous appeler ?","Dès que la date de l'état des lieux ou de l'emménagement est connue, pour fixer un créneau avant ce jour-là."),
            ("Travaillez-vous avec les agences immobilières ?","Oui, pour la remise en état de logements en location, avant l'arrivée d'un nouveau locataire. L'agence règle à réception de la facture."),
-           ("Venez-vous avec le matériel ?","Oui, nous venons avec notre matériel et nos produits. Il faut seulement l'eau et l'électricité dans le logement."),
+           ("Venez-vous avec le matériel ?","Oui, nous venons avec notre matériel et nos produits."),
            ("Combien coûte une remise en état ?","Le prix dépend de la surface, de l'état du logement et de ce qu'il faut nettoyer. Il est fixé dans le devis gratuit, sur photos ou après visite.")]),
 ]
+
+def carte_pro(d, texte):
+    """Carte d'une page de PRO_PAGES (photo, titre, texte, lien), sur la page Professionnels et sur la page Particuliers."""
+    return f'''<a class="card service-card" href="{d["path"]}">
+      <div class="card-media">{picture(d["hero_img"], d["hero_alt"], sizes="(max-width: 520px) 100vw, (max-width: 980px) 50vw, 33vw", w=1400, h=700)}</div>
+      <div class="card-body">
+        <h3>{d["label"]}</h3>
+        <p>{texte}</p>
+        <span class="link-more">Voir la prestation</span>
+      </div>
+    </a>'''
 
 def etapes_pros(etapes=PROS_ETAPES):
     """Le déroulé pour les professionnels : le même partout, sauf pour une page qui a ses propres étapes."""
@@ -1282,7 +1290,7 @@ def etapes_pros(etapes=PROS_ETAPES):
 def page_pro(d):
     if d.get("particuliers"):  # page ouverte aussi aux particuliers
         wa_lien = wa(f"Bonjour Nadifa Propreté, je souhaite un devis pour {d['sujet_wa']}. ")
-        phrase_particulier = 'Vous êtes un particulier ? Cette prestation vous concerne aussi. Pour vos canapés, matelas, tapis et voiture, <a href="services.html">voir nos prestations pour les particuliers</a>.'
+        phrase_particulier = 'Pour vos canapés, matelas, tapis et voiture, <a href="services.html">voir nos prestations pour les particuliers</a>.'
     else:
         wa_lien = wa(f"Bonjour Nadifa Propreté, je représente une entreprise et je souhaite un devis pour {d['sujet_wa']}. ")
         phrase_particulier = 'Vous êtes un particulier ? <a href="services.html">Voir nos prestations pour les particuliers</a>.'
@@ -1372,14 +1380,7 @@ def page_pros():
     desc = "Nettoyage pour professionnels à Toulouse : vitres, bureaux, locaux, sièges et moquette, fin de chantier, remise en état après déménagement. Devis gratuit."
     h = head(titre, desc, PROS_PATH, extra=breadcrumb("Professionnels", PROS_PATH) + ld_service("Nettoyage pour professionnels", "Nettoyage de vitres, de bureaux, de locaux commerciaux, de sièges et de moquettes, de fin de chantier, et remise en état avant et après déménagement", desc, PROS_PATH))
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in PROS_FAQ)
-    cartes = "".join(f'''<a class="card service-card" href="{d["path"]}">
-      <div class="card-media">{picture(d["hero_img"], d["hero_alt"], sizes="(max-width: 520px) 100vw, (max-width: 980px) 50vw, 33vw", w=1400, h=700)}</div>
-      <div class="card-body">
-        <h3>{d["label"]}</h3>
-        <p>{d["card"]}</p>
-        <span class="link-more">Voir la prestation</span>
-      </div>
-    </a>''' for d in PRO_PAGES)
+    cartes = "".join(carte_pro(d, d["card"]) for d in PRO_PAGES)
     actions = f'''<div class="hero-actions">
       <a class="btn btn-primary" href="{PROS_WA}" target="_blank" rel="noopener">{ICON["wa"]} Devis gratuit sur WhatsApp</a>
       <a class="btn btn-ghost" href="tel:{PHONE_T}">{ICON["phone"]} {PHONE_H}</a>
@@ -1603,13 +1604,13 @@ svg{width:1.2em;height:1.2em;vertical-align:-.25em;flex:none}
 .hero-media{margin:0;position:relative}
 .hero-centre{max-width:880px;text-align:center}
 .hero-centre .lead{max-width:none;margin-inline:auto}
-.badge-zone{display:inline-flex;align-items:center;gap:.45em;margin:0;padding:.45em 1.1em;border-radius:999px;background:var(--accent-soft);color:var(--ink);font-weight:700;font-size:.95rem}
+.badge-zone{display:inline-flex;align-items:center;gap:.45em;margin:0;padding:.45em 1.1em;border-radius:999px;background:var(--accent-soft);color:var(--ink);font-weight:700;font-size:1rem}
 .badge-zone svg{color:var(--accent-2)}
 .actions-centre{justify-content:center}
 .page-head .hero-actions+.hero-proof{margin-top:1rem}
 .cartes-publics{align-items:stretch}
 .carte-public .card-media img{aspect-ratio:16/10}
-.carte-public h2{margin-bottom:.3em}
+.card-body .carte-public-titre{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:var(--ink);line-height:1.15;letter-spacing:-.01em;margin:0 0 .3em;flex:none}
 .liste-public{list-style:none;padding:0;margin:0 0 .6rem;display:grid;gap:.35rem;flex:1}
 .liste-public li{display:flex;gap:.5em;align-items:flex-start;color:var(--ink);font-weight:600}
 .liste-public svg{margin-top:.2em;color:var(--accent-2)}
@@ -1723,10 +1724,9 @@ a.card-body{text-decoration:none;color:inherit}
 .reviews-band.is-moving{overflow:hidden;scroll-snap-type:none}
 .reviews-band.is-moving .reviews-track{animation:reviews-scroll var(--duree,50s) linear infinite}
 .reviews-band.reviews-inverse.is-moving .reviews-track{animation-direction:reverse}
-.reviews-carousel+.reviews-carousel{margin-top:-.8rem}
+#avis .reviews-carousel{margin-bottom:1rem}
 .review-date{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}
 #avis .reviews-track{align-items:flex-start}
-#avis .review>p:first-child{max-height:12.5em;overflow-y:auto}
 .avis-mention{max-width:760px;margin-inline:auto}
 .reviews-carousel:focus-within .reviews-band.is-moving .reviews-track{animation-play-state:paused}
 @media (hover:hover){.reviews-carousel:hover .reviews-band.is-moving .reviews-track{animation-play-state:paused}}
@@ -1915,8 +1915,8 @@ JS = r'''
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(build()),'_blank','noopener');
   });
 })();
-document.querySelectorAll('.reviews-carousel').forEach(function(c){
-  var b=c.querySelector('.reviews-band'),prev=c.querySelector('.reviews-prev'),next=c.querySelector('.reviews-next');
+document.querySelectorAll('.reviews-carousel').forEach(function(car){
+  var b=car.querySelector('.reviews-band'),prev=car.querySelector('.reviews-prev'),next=car.querySelector('.reviews-next');
   if(!b||!prev||!next)return;
   var t=b.querySelector('.reviews-track'),n=t.children.length,still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   [].slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');t.appendChild(k);});

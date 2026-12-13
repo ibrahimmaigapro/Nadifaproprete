@@ -41,8 +41,8 @@
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(build()),'_blank','noopener');
   });
 })();
-document.querySelectorAll('.reviews-carousel').forEach(function(c){
-  var b=c.querySelector('.reviews-band'),prev=c.querySelector('.reviews-prev'),next=c.querySelector('.reviews-next');
+document.querySelectorAll('.reviews-carousel').forEach(function(car){
+  var b=car.querySelector('.reviews-band'),prev=car.querySelector('.reviews-prev'),next=car.querySelector('.reviews-next');
   if(!b||!prev||!next)return;
   var t=b.querySelector('.reviews-track'),n=t.children.length,still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   [].slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');t.appendChild(k);});

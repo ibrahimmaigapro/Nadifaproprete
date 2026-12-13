@@ -79,13 +79,13 @@ svg{width:1.2em;height:1.2em;vertical-align:-.25em;flex:none}
 .hero-media{margin:0;position:relative}
 .hero-centre{max-width:880px;text-align:center}
 .hero-centre .lead{max-width:none;margin-inline:auto}
-.badge-zone{display:inline-flex;align-items:center;gap:.45em;margin:0;padding:.45em 1.1em;border-radius:999px;background:var(--accent-soft);color:var(--ink);font-weight:700;font-size:.95rem}
+.badge-zone{display:inline-flex;align-items:center;gap:.45em;margin:0;padding:.45em 1.1em;border-radius:999px;background:var(--accent-soft);color:var(--ink);font-weight:700;font-size:1rem}
 .badge-zone svg{color:var(--accent-2)}
 .actions-centre{justify-content:center}
 .page-head .hero-actions+.hero-proof{margin-top:1rem}
 .cartes-publics{align-items:stretch}
 .carte-public .card-media img{aspect-ratio:16/10}
-.carte-public h2{margin-bottom:.3em}
+.card-body .carte-public-titre{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:var(--ink);line-height:1.15;letter-spacing:-.01em;margin:0 0 .3em;flex:none}
 .liste-public{list-style:none;padding:0;margin:0 0 .6rem;display:grid;gap:.35rem;flex:1}
 .liste-public li{display:flex;gap:.5em;align-items:flex-start;color:var(--ink);font-weight:600}
 .liste-public svg{margin-top:.2em;color:var(--accent-2)}
@@ -199,10 +199,9 @@ a.card-body{text-decoration:none;color:inherit}
 .reviews-band.is-moving{overflow:hidden;scroll-snap-type:none}
 .reviews-band.is-moving .reviews-track{animation:reviews-scroll var(--duree,50s) linear infinite}
 .reviews-band.reviews-inverse.is-moving .reviews-track{animation-direction:reverse}
-.reviews-carousel+.reviews-carousel{margin-top:-.8rem}
+#avis .reviews-carousel{margin-bottom:1rem}
 .review-date{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}
 #avis .reviews-track{align-items:flex-start}
-#avis .review>p:first-child{max-height:12.5em;overflow-y:auto}
 .avis-mention{max-width:760px;margin-inline:auto}
 .reviews-carousel:focus-within .reviews-band.is-moving .reviews-track{animation-play-state:paused}
 @media (hover:hover){.reviews-carousel:hover .reviews-band.is-moving .reviews-track{animation-play-state:paused}}
