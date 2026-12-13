@@ -41,8 +41,8 @@
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(build()),'_blank','noopener');
   });
 })();
-(function(){
-  var b=document.querySelector('.reviews-band'),prev=document.querySelector('.reviews-prev'),next=document.querySelector('.reviews-next');
+document.querySelectorAll('.reviews-carousel').forEach(function(c){
+  var b=c.querySelector('.reviews-band'),prev=c.querySelector('.reviews-prev'),next=c.querySelector('.reviews-next');
   if(!b||!prev||!next)return;
   var t=b.querySelector('.reviews-track'),n=t.children.length,still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   [].slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');t.appendChild(k);});
@@ -59,7 +59,7 @@
   next.addEventListener('click',function(){go(1);});
   b.classList.add('has-arrows');prev.hidden=next.hidden=false;
   if(!still)b.classList.add('is-moving');
-})();
+});
 (function(){
   document.querySelectorAll('.ba').forEach(function(f){
     var tag=f.querySelector('.ba-tag'),btns=f.querySelectorAll('.ba-btn');
