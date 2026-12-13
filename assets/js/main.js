@@ -64,12 +64,14 @@ document.querySelectorAll('.reviews-carousel').forEach(function(car){
   /* Toutes les cartes d'avis de l'accueil prennent la hauteur de la plus longue, sur les deux lignes. */
   var cartes=document.querySelectorAll('#avis .review');
   if(!cartes.length)return;
-  function egal(){
+  function memeHauteur(){
     cartes.forEach(function(c){c.style.minHeight='';});
     var h=0;cartes.forEach(function(c){h=Math.max(h,c.offsetHeight);});
     cartes.forEach(function(c){c.style.minHeight=h+'px';});
   }
-  egal();window.addEventListener('load',egal);window.addEventListener('resize',egal);
+  memeHauteur();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(memeHauteur);
+  window.addEventListener('load',memeHauteur);window.addEventListener('resize',memeHauteur);
 })();
 (function(){
   document.querySelectorAll('.ba').forEach(function(f){

@@ -201,13 +201,12 @@ a.card-body{text-decoration:none;color:inherit}
 .reviews-band.has-arrows{scrollbar-width:none;scroll-snap-type:none}
 .reviews-band.has-arrows::-webkit-scrollbar{display:none}
 .reviews-track{display:flex;width:max-content}
-.reviews-track .review{flex:none;width:min(360px,80vw);margin-right:1.5rem;scroll-snap-align:start}
+.reviews-track .review{flex:none;width:min(360px,80vw);margin-right:1.5rem;scroll-snap-align:start;display:flex;flex-direction:column}
 .reviews-band.is-moving{overflow:hidden;scroll-snap-type:none}
 .reviews-band.is-moving .reviews-track{animation:reviews-scroll var(--duree,50s) linear infinite}
 .reviews-band.reviews-inverse.is-moving .reviews-track{animation-direction:reverse}
 #avis .reviews-carousel{margin-bottom:1rem}
 .review-date{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}
-.reviews-track .review{display:flex;flex-direction:column}
 .reviews-track .review>p:first-child{flex:1}
 .avis-mention{max-width:760px;margin-inline:auto}
 .reviews-carousel:focus-within .reviews-band.is-moving .reviews-track{animation-play-state:paused}

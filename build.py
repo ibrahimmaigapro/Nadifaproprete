@@ -254,9 +254,9 @@ LD_BUSINESS = f'''<script type="application/ld+json">
   "hasOfferCatalog": {{
     "@type": "OfferCatalog", "name": "Prestations de nettoyage",
     "itemListElement": [
+      {LD_GRILLE},
       {{ "@type": "Offer", "priceSpecification": {{ "@type": "PriceSpecification", "minPrice": "50", "priceCurrency": "EUR" }}, "itemOffered": {{ "@type": "Service", "name": "Nettoyage intérieur de voiture – Formule Basique", "serviceType": "Nettoyage automobile intérieur" }} }},
-      {{ "@type": "Offer", "priceSpecification": {{ "@type": "PriceSpecification", "minPrice": "70", "priceCurrency": "EUR" }}, "itemOffered": {{ "@type": "Service", "name": "Nettoyage intérieur de voiture – Formule Premium", "serviceType": "Nettoyage automobile intérieur" }} }},
-      {LD_GRILLE}
+      {{ "@type": "Offer", "priceSpecification": {{ "@type": "PriceSpecification", "minPrice": "70", "priceCurrency": "EUR" }}, "itemOffered": {{ "@type": "Service", "name": "Nettoyage intérieur de voiture – Formule Premium", "serviceType": "Nettoyage automobile intérieur" }} }}
     ]
   }}
 }}
@@ -327,7 +327,7 @@ RESULTATS_CANAPE = [
  ("canape-avant","canape-apres","Accoudoir d'un canapé en tissu gris clair taché, avant nettoyage","Le même accoudoir après nettoyage par Nadifa Propreté : la tache a disparu","Canapé gris clair · tache sur l'accoudoir"),
 ]
 
-# Résultats ajoutés le 13/12/2026, montrés seulement sur la page Canapé, avant les plus anciens. Même ordre de paramètres.
+# Résultats montrés seulement sur la page Canapé, avant ceux de RESULTATS_CANAPE (accueil et Particuliers). Même ordre de paramètres.
 RESULTATS_CANAPE_PAGE = [
  ("canape-marine-meridienne-avant","canape-marine-meridienne-apres","Méridienne d'un canapé bleu marine avant nettoyage : auréoles sur toute l'assise","La même méridienne après nettoyage par Nadifa Propreté","Canapé bleu marine · méridienne"),
  ("canape-geant-meridienne-avant","canape-geant-meridienne-apres","Grand canapé d'angle gris avant nettoyage : assises et méridienne ternies et marquées","Le même canapé d'angle après nettoyage par Nadifa Propreté","Grand canapé d'angle gris · vue d'ensemble"),
@@ -519,7 +519,7 @@ def price_row(name, detail, price, note=""):
 
 def page_services():
     h = head("Services : canapé, tapis, matelas, voiture à Toulouse | Nadifa Propreté",
-             "Nettoyage à domicile à Toulouse : canapés, fauteuils, tapis, moquettes, matelas et intérieur de voiture dès 50 €. Devis sur photo avant l'intervention.",
+             "Nettoyage à domicile à Toulouse : canapés, fauteuils, tapis, moquettes et matelas. Intérieur de voiture dès 50 €. Devis sur photo avant l'intervention.",
              "services.html", extra=breadcrumb("Services","services.html"))
     # Les pages ouvertes aussi aux particuliers (vitres, fin de chantier, déménagement) : mêmes pages que côté Professionnels.
     cartes_particuliers = "".join(carte_pro(d, d.get("card_particuliers", d["card"])) for d in PRO_PAGES if d.get("particuliers"))
@@ -1744,13 +1744,12 @@ a.card-body{text-decoration:none;color:inherit}
 .reviews-band.has-arrows{scrollbar-width:none;scroll-snap-type:none}
 .reviews-band.has-arrows::-webkit-scrollbar{display:none}
 .reviews-track{display:flex;width:max-content}
-.reviews-track .review{flex:none;width:min(360px,80vw);margin-right:1.5rem;scroll-snap-align:start}
+.reviews-track .review{flex:none;width:min(360px,80vw);margin-right:1.5rem;scroll-snap-align:start;display:flex;flex-direction:column}
 .reviews-band.is-moving{overflow:hidden;scroll-snap-type:none}
 .reviews-band.is-moving .reviews-track{animation:reviews-scroll var(--duree,50s) linear infinite}
 .reviews-band.reviews-inverse.is-moving .reviews-track{animation-direction:reverse}
 #avis .reviews-carousel{margin-bottom:1rem}
 .review-date{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}
-.reviews-track .review{display:flex;flex-direction:column}
 .reviews-track .review>p:first-child{flex:1}
 .avis-mention{max-width:760px;margin-inline:auto}
 .reviews-carousel:focus-within .reviews-band.is-moving .reviews-track{animation-play-state:paused}
@@ -1963,12 +1962,14 @@ document.querySelectorAll('.reviews-carousel').forEach(function(car){
   /* Toutes les cartes d'avis de l'accueil prennent la hauteur de la plus longue, sur les deux lignes. */
   var cartes=document.querySelectorAll('#avis .review');
   if(!cartes.length)return;
-  function egal(){
+  function memeHauteur(){
     cartes.forEach(function(c){c.style.minHeight='';});
     var h=0;cartes.forEach(function(c){h=Math.max(h,c.offsetHeight);});
     cartes.forEach(function(c){c.style.minHeight=h+'px';});
   }
-  egal();window.addEventListener('load',egal);window.addEventListener('resize',egal);
+  memeHauteur();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(memeHauteur);
+  window.addEventListener('load',memeHauteur);window.addEventListener('resize',memeHauteur);
 })();
 (function(){
   document.querySelectorAll('.ba').forEach(function(f){
