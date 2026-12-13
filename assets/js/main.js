@@ -61,6 +61,17 @@ document.querySelectorAll('.reviews-carousel').forEach(function(car){
   if(!still)b.classList.add('is-moving');
 });
 (function(){
+  /* Toutes les cartes d'avis de l'accueil prennent la hauteur de la plus longue, sur les deux lignes. */
+  var cartes=document.querySelectorAll('#avis .review');
+  if(!cartes.length)return;
+  function egal(){
+    cartes.forEach(function(c){c.style.minHeight='';});
+    var h=0;cartes.forEach(function(c){h=Math.max(h,c.offsetHeight);});
+    cartes.forEach(function(c){c.style.minHeight=h+'px';});
+  }
+  egal();window.addEventListener('load',egal);window.addEventListener('resize',egal);
+})();
+(function(){
   document.querySelectorAll('.ba').forEach(function(f){
     var tag=f.querySelector('.ba-tag'),btns=f.querySelectorAll('.ba-btn');
     btns.forEach(function(b){b.addEventListener('click',function(){

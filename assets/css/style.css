@@ -85,6 +85,9 @@ svg{width:1.2em;height:1.2em;vertical-align:-.25em;flex:none}
 .page-head .hero-actions+.hero-proof{margin-top:1rem}
 .cartes-publics{align-items:stretch}
 .carte-public .card-media img{aspect-ratio:16/10}
+.carte-public .card-media img.cadrage-bas{object-position:50% 80%}
+.note-hero{margin:-.6rem 0 0;display:flex;justify-content:center}
+.note-hero .rating{text-decoration:none}
 .card-body .carte-public-titre{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:var(--ink);line-height:1.15;letter-spacing:-.01em;margin:0 0 .3em;flex:none}
 .liste-public{list-style:none;padding:0;margin:0 0 .6rem;display:grid;gap:.35rem;flex:1}
 .liste-public li{display:flex;gap:.5em;align-items:flex-start;color:var(--ink);font-weight:600}
@@ -161,6 +164,9 @@ a.card-body{text-decoration:none;color:inherit}
 .ba-btn[aria-pressed="true"]{background:var(--navy);color:var(--bg)}
 .ba-btn:focus-visible,.ba-fleche:focus-visible,.mat-tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .hero-media .ba{box-shadow:0 25px 60px rgba(var(--navy-rgb),.2)}
+.service-media .ba{box-shadow:var(--shadow)}
+.service-media .ba-media{aspect-ratio:1}
+.service-media .ba .ba-img{border-radius:0;box-shadow:none}
 .card-media .ba{border:0;border-radius:0}
 .card-media .ba-media{aspect-ratio:4/3}
 .ba-carrousel{margin-bottom:2rem}
@@ -201,7 +207,8 @@ a.card-body{text-decoration:none;color:inherit}
 .reviews-band.reviews-inverse.is-moving .reviews-track{animation-direction:reverse}
 #avis .reviews-carousel{margin-bottom:1rem}
 .review-date{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}
-#avis .reviews-track{align-items:flex-start}
+.reviews-track .review{display:flex;flex-direction:column}
+.reviews-track .review>p:first-child{flex:1}
 .avis-mention{max-width:760px;margin-inline:auto}
 .reviews-carousel:focus-within .reviews-band.is-moving .reviews-track{animation-play-state:paused}
 @media (hover:hover){.reviews-carousel:hover .reviews-band.is-moving .reviews-track{animation-play-state:paused}}
