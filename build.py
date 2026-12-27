@@ -1520,7 +1520,7 @@ def page_confidentialite():
       <li>Factures et pièces comptables : 10 ans, comme l'impose le Code de commerce.</li>
       <li>Photos envoyées pour un devis : supprimées une fois la prestation réalisée ou le devis refusé, sauf accord de votre part pour leur réutilisation.</li>
       <li>Code d'accès de l'immeuble : effacé 30 jours après l'intervention.</li>
-      <li>Copies de sauvegarde : une donnée effacée de notre outil disparaît aussi de ces copies au plus tard 60 jours après.</li>
+      <li>Copies de sauvegarde : une donnée effacée de notre outil disparaît aussi des copies de sa base au plus tard 60 jours après. Les devis et factures en PDF y suivent les durées ci-dessus.</li>
     </ul>
 
     <h2>Vos droits</h2>
