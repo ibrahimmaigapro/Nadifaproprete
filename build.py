@@ -150,7 +150,7 @@ def footer():
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>© {YEAR} Nadifa Propreté · SIRET 989 023 213 00014</p>
+    <p>© {YEAR} Nadifa Propreté · SIRET 989 023 213 00022</p>
   </div>
 </footer>
 <div class="mobile-bar" aria-label="Actions rapides">
@@ -345,6 +345,19 @@ def carrousel_canapes():
       <div class="ba-bande" tabindex="0" role="region" aria-label="Résultats avant et après nettoyage de canapés">{cartes}</div>
     </div>'''
 
+def resultats_voitures():
+    """Deux avant/après de voitures, sur la page Voiture seulement : l'accueil met les canapés en avant."""
+    return f'''<div class="grid-2 results">
+      <figure class="result">
+        {compare("yaris-avant", "yaris-apres", "Toyota Yaris avant nettoyage : tableau de bord poussiéreux, tapis de sol pleins de débris", "Toyota Yaris après nettoyage par Nadifa Propreté : console, plastiques et moquettes propres")}
+        <figcaption>Citadine de tous les jours : tableau de bord, console et tapis de sol. Faites glisser pour comparer.</figcaption>
+      </figure>
+      <figure class="result">
+        {compare("207-avant", "207-apres", "Peugeot 207 avant nettoyage : miettes et poussière sur les tapis de sol et les sièges", "Peugeot 207 après nettoyage par Nadifa Propreté : sièges, moquettes et plastiques nets")}
+        <figcaption>Berline compacte : sièges en tissu, moquettes et plastiques. Faites glisser pour comparer.</figcaption>
+      </figure>
+    </div>'''
+
 # ---------- AVIS GOOGLE ----------
 # Vrais avis de la fiche Google, recopiés mot pour mot (sans les emojis), signés prénom + initiale, du plus récent au plus ancien.
 # Un avis coupé s'arrête à la fin d'une phrase. Dates au mois près, lues sur Google (qui n'affiche pas le jour) :
@@ -484,16 +497,6 @@ def page_index():
       <h2>Des résultats visibles, pas des promesses</h2>
     </div>
     {carrousel_canapes()}
-    <div class="grid-2 results">
-      <figure class="result">
-        {compare("yaris-avant", "yaris-apres", "Toyota Yaris avant nettoyage : tableau de bord poussiéreux, tapis de sol pleins de débris", "Toyota Yaris après nettoyage par Nadifa Propreté : console, plastiques et moquettes propres")}
-        <figcaption>Citadine de tous les jours : tableau de bord, console et tapis de sol. Faites glisser pour comparer.</figcaption>
-      </figure>
-      <figure class="result">
-        {compare("207-avant", "207-apres", "Peugeot 207 avant nettoyage : miettes et poussière sur les tapis de sol et les sièges", "Peugeot 207 après nettoyage par Nadifa Propreté : sièges, moquettes et plastiques nets")}
-        <figcaption>Berline compacte : sièges en tissu, moquettes et plastiques. Faites glisser pour comparer.</figcaption>
-      </figure>
-    </div>
   </div>
 </section>
 '''
@@ -1036,6 +1039,18 @@ def page_service(d):
   </div>
 </section>
 '''
+        if d["icon"] == "car":
+            haut_de_page += f'''
+<section class="section section-alt" id="resultats">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Avant / après</p>
+      <h2>Nos résultats sur des voitures</h2>
+    </div>
+    {resultats_voitures()}
+  </div>
+</section>
+'''
         methode = ""
         fond_pourquoi = "section"
     body = f'''{haut_de_page}
@@ -1444,7 +1459,7 @@ def page_mentions():
 <section class="section">
   <div class="wrap narrow legal">
     <h2>Éditeur du site</h2>
-    <p>Nadifa Propreté<br>Ibrahim Maiga, entrepreneur individuel (micro-entreprise)<br>SIRET : 989 023 213 00014<br>Siège : 7 place de Milan, 31100 Toulouse<br>Téléphone : <a href="tel:{PHONE_T}">{PHONE_H}</a> · E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a><br>Directeur de la publication : Ibrahim Maiga<br>TVA non applicable, article 293 B du CGI.</p>
+    <p>Nadifa Propreté<br>Ibrahim Maiga, entrepreneur individuel (micro-entreprise)<br>SIRET : 989 023 213 00022<br>Siège : 6 rue Robert Aron, 31100 Toulouse<br>Téléphone : <a href="tel:{PHONE_T}">{PHONE_H}</a> · E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a><br>Directeur de la publication : Ibrahim Maiga<br>TVA non applicable, article 293 B du CGI.</p>
 
     <h2>Hébergement</h2>
     <p>GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
@@ -1483,7 +1498,7 @@ def page_confidentialite():
 <section class="section">
   <div class="wrap narrow legal">
     <h2>Qui est responsable de vos données ?</h2>
-    <p>Ibrahim Maiga, entrepreneur individuel exerçant sous le nom Nadifa Propreté, SIRET 989 023 213 00014, 7 place de Milan, 31100 Toulouse. Contact : <a href="mailto:{EMAIL}">{EMAIL}</a> ou <a href="tel:{PHONE_T}">{PHONE_H}</a>.</p>
+    <p>Ibrahim Maiga, entrepreneur individuel exerçant sous le nom Nadifa Propreté, SIRET 989 023 213 00022, 6 rue Robert Aron, 31100 Toulouse. Contact : <a href="mailto:{EMAIL}">{EMAIL}</a> ou <a href="tel:{PHONE_T}">{PHONE_H}</a>.</p>
 
     <h2>Quelles données, et d'où viennent-elles ?</h2>
     <ul>
