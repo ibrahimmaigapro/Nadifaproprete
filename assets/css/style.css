@@ -84,8 +84,6 @@ svg{width:1.2em;height:1.2em;vertical-align:-.25em;flex:none}
 .actions-centre{justify-content:center}
 .page-head .hero-actions+.hero-proof{margin-top:1rem}
 .cartes-publics{align-items:stretch}
-.carte-public .card-media img{aspect-ratio:16/10}
-.carte-public .card-media img.cadrage-bas{object-position:50% 80%}
 .note-hero{margin:-.6rem 0 0;display:flex;justify-content:center}
 .note-hero .rating{text-decoration:none}
 .card-body .carte-public-titre{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:var(--ink);line-height:1.15;letter-spacing:-.01em;margin:0 0 .3em;flex:none}
@@ -120,6 +118,7 @@ svg{width:1.2em;height:1.2em;vertical-align:-.25em;flex:none}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .card-media img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.service-card .card-media img{aspect-ratio:2/1} /* même forme que les photos de PRO_PAGES : rien n'est coupé */
 .card-body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
 .card-body p{color:var(--muted);font-size:.97rem;flex:1}
 .icon{display:inline-flex;width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent-2);align-items:center;justify-content:center;margin-bottom:.4rem}
@@ -153,7 +152,7 @@ a.card-body{text-decoration:none;color:inherit}
 
 /* boutons avant / après (canapés) */
 .ba{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.ba-media{position:relative;aspect-ratio:3/2;background:var(--bg-alt)}
+.ba-media{position:relative;background:var(--bg-alt)}
 .ba .ba-img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transition:opacity .25s}
 .ba.is-apres .ba-avant{opacity:0}
 .ba-tag{position:absolute;top:.8rem;left:.8rem;background:rgba(var(--navy-rgb),.8);color:var(--bg);font-weight:700;font-size:.8rem;padding:.35em .7em;border-radius:999px;letter-spacing:.03em}
@@ -165,10 +164,8 @@ a.card-body{text-decoration:none;color:inherit}
 .ba-btn:focus-visible,.ba-fleche:focus-visible,.mat-tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .hero-media .ba{box-shadow:0 25px 60px rgba(var(--navy-rgb),.2)}
 .service-media .ba{box-shadow:var(--shadow)}
-.service-media .ba-media{aspect-ratio:1}
 .service-media .ba .ba-img{border-radius:0;box-shadow:none}
 .card-media .ba{border:0;border-radius:0}
-.card-media .ba-media{aspect-ratio:4/3}
 .ba-carrousel{margin-bottom:2rem}
 .ba-fleches{display:flex;justify-content:flex-end;gap:.5rem;margin-bottom:.8rem}
 .ba-fleches[hidden]{display:none}
@@ -176,7 +173,7 @@ a.card-body{text-decoration:none;color:inherit}
 .ba-fleche:hover:not(:disabled){border-color:var(--accent)}
 .ba-fleche:disabled{opacity:.4;cursor:default;box-shadow:none}
 .ba-bande{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.8rem;scrollbar-width:thin}
-.ba-bande .ba{flex:none;width:min(520px,84vw);scroll-snap-align:start}
+.ba-bande .ba{flex:none;width:min(380px,84vw);scroll-snap-align:start}
 .service-resultats{margin-top:3rem}
 
 /* results */
@@ -284,7 +281,7 @@ details p{margin:0 0 1.1rem;color:var(--muted)}
 /* services page */
 .service-block{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
 .service-block.reverse .service-media{order:2}
-.service-media img{border-radius:var(--radius);aspect-ratio:1;object-fit:cover;box-shadow:var(--shadow)}
+.service-media img{border-radius:var(--radius);box-shadow:var(--shadow)}
 .pricelist{list-style:none;padding:0;margin:1.2rem 0}
 .pricelist li{display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;align-items:center;padding:.9rem 0;border-top:1px solid var(--line)}
 .pricelist li:last-child{border-bottom:1px solid var(--line)}

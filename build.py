@@ -304,11 +304,12 @@ def compare(left, right, alt_left, alt_right, sizes="(max-width: 760px) 100vw, 5
         <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Faire glisser pour comparer : Avant / Après">
       </div>'''
 
-def avant_apres(avant, apres, alt_avant, alt_apres, titre="", sizes="min(520px, 84vw)", eager=False, w=1400, h=933):
-    """Canapés : deux photos superposées, deux boutons. Départ sur « Avant ». Marche même si les deux photos n'ont pas le même cadrage."""
+def avant_apres(avant, apres, alt_avant, alt_apres, titre="", sizes="min(380px, 84vw)", eager=False, w=1400, h=1866):
+    """Canapés : deux photos superposées, deux boutons. Départ sur « Avant ». Marche même si les deux photos n'ont pas le même cadrage.
+    Le cadre prend le format des photos (w et h) : elles s'affichent en entier."""
     titre_html = f'<span class="ba-titre">{titre}</span>' if titre else ""
     return f'''<figure class="ba">
-        <div class="ba-media">
+        <div class="ba-media" style="aspect-ratio:{w}/{h}">
           {picture(apres, alt_apres, sizes=sizes, cls="ba-img ba-apres", w=w, h=h)}
           {picture(avant, alt_avant, sizes=sizes, cls="ba-img ba-avant", eager=eager, w=w, h=h)}
           <span class="ba-tag">Avant</span>
@@ -417,11 +418,11 @@ def avis_rangee(avis, etiquette, inverse=False):
 
 # ---------- INDEX ----------
 # L'accueil parle autant aux professionnels qu'aux particuliers (ADR 0013 de Nadifa pilotage) : deux cartes, chacune vers sa page.
-def carte_public(titre, lien, img, alt, w, h, lignes, bouton, cadrage=""):
-    """`cadrage` : classe qui déplace la photo dans le cadre de la carte (voir le CSS)."""
+def carte_public(titre, lien, img, alt, w, h, lignes, bouton):
+    """La photo est au format 4/3, comme le cadre de la carte : rien n'est coupé."""
     items = "".join(f'<li>{ICON["check"]} {x}</li>' for x in lignes)
     return f'''<a class="card carte-public" href="{lien}">
-      <div class="card-media">{picture(img, alt, sizes="(max-width: 760px) 100vw, 50vw", cls=cadrage, eager=True, w=w, h=h)}</div>
+      <div class="card-media">{picture(img, alt, sizes="(max-width: 760px) 100vw, 50vw", eager=True, w=w, h=h)}</div>
       <div class="card-body">
         <p class="carte-public-titre">{titre}</p>
         <ul class="liste-public">{items}</ul>
@@ -446,8 +447,8 @@ def page_index():
       </div>'''
     cartes = (carte_public("Professionnels", PROS_PATH, "vitres-nadifa", "Nettoyage d'une fenêtre par Nadifa Propreté à Toulouse", 1400, 1050,
                            ["Ménage de bureaux et de locaux commerciaux","Fin de chantier","Vitres et vitrines","Sièges et moquette",
-                            "Remise en état avant et après déménagement","Et autres demandes"], "Voir les services aux professionnels", cadrage="cadrage-bas")
-              + carte_public("Particuliers", "services.html", "canape-geant-meridienne-apres", "Grand canapé d'angle gris après nettoyage à domicile par Nadifa Propreté à Toulouse", 1400, 934,
+                            "Remise en état avant et après déménagement","Et autres demandes"], "Voir les services aux professionnels")
+              + carte_public("Particuliers", "services.html", "canape-boudins-entier", "Canapé gris à boudins après nettoyage à domicile par Nadifa Propreté à Toulouse", 1400, 1050,
                              ["Canapés","Tapis","Matelas","Intérieur de voiture","Vitres",
                               "Remise en état avant et après déménagement","Et autres demandes"], "Voir les services aux particuliers"))
     moitie = (len(AVIS) + 1) // 2
@@ -535,7 +536,7 @@ def page_services():
 
 <section class="section" id="canapes">
   <div class="wrap service-block bloc-prix">
-    <div class="service-media">{avant_apres("canape-marine-avant", "canape-marine-apres", "Grand canapé bleu marine avant nettoyage : assises et méridienne couvertes d'auréoles", "Le même canapé bleu marine après nettoyage à domicile par Nadifa Propreté", sizes=TAILLE_BLOC, w=1400, h=1400)}</div>
+    <div class="service-media">{avant_apres("canape-marine-avant", "canape-marine-apres", "Grand canapé bleu marine avant nettoyage : assises et méridienne couvertes d'auréoles", "Le même canapé bleu marine après nettoyage à domicile par Nadifa Propreté", sizes=TAILLE_BLOC)}</div>
     <div class="service-text">
       <span class="icon">{ICON["sofa"]}</span>
       <h2>Canapés et fauteuils</h2>
@@ -920,7 +921,7 @@ def bloc_methode(matieres):
 '''
 
 SVC_PAGES = [
- dict(path="nettoyage-canape-toulouse.html", crumb="Nettoyage de canapé", icon="sofa", img="injection-canape", matieres=MATIERES,
+ dict(path="nettoyage-canape-toulouse.html", crumb="Nettoyage de canapé", icon="sofa", img="injection-canape", img_taille=(1400, 1046), matieres=MATIERES,
       img_alt="Buse d'injection-extraction sur un canapé en tissu clair pendant le nettoyage",
       hero_img="canape-page-hero", hero_alt="Canapé gris à boudins après nettoyage à domicile par Nadifa Propreté à Toulouse",
       title="Nettoyage canapé à domicile à Toulouse | Nadifa Propreté",
@@ -994,6 +995,7 @@ def page_service(d):
         if manquants:
             raise ValueError(f"{d['path']} : prix absent(s) de la description Google : {', '.join(manquants)}")
     h = head(d["title"], d["desc"], d["path"], extra=breadcrumb3(d["crumb"], d["path"]) + ld_service(d["crumb"], d["stype"], d["desc"], d["path"], d["min_price"], offers))
+    largeur, hauteur = d.get("img_taille", (1024, 1024))  # largeur et hauteur : même rapport que la photo, pour qu'elle s'affiche en entier
     intro = "".join(f"<p>{x}</p>" for x in d["intro"])
     included = "".join(f'<li>{ICON["check"]} {x}</li>' for x in d["included"])
     prices = "".join(price_row(*x) for x in d["prices"])
@@ -1059,7 +1061,7 @@ def page_service(d):
     body = f'''{haut_de_page}
 <section class="{fond_pourquoi}">
   <div class="wrap service-block">
-    <div class="service-media">{picture(d["img"], d["img_alt"], sizes="(max-width: 900px) 100vw, 40vw", w=1024, h=1024)}</div>
+    <div class="service-media">{picture(d["img"], d["img_alt"], sizes="(max-width: 900px) 100vw, 40vw", w=largeur, h=hauteur)}</div>
     <div class="service-text">
       <span class="icon">{ICON[d["icon"]]}</span>
       <h2>Pourquoi un nettoyage professionnel</h2>
@@ -1643,8 +1645,6 @@ svg{width:1.2em;height:1.2em;vertical-align:-.25em;flex:none}
 .actions-centre{justify-content:center}
 .page-head .hero-actions+.hero-proof{margin-top:1rem}
 .cartes-publics{align-items:stretch}
-.carte-public .card-media img{aspect-ratio:16/10}
-.carte-public .card-media img.cadrage-bas{object-position:50% 80%}
 .note-hero{margin:-.6rem 0 0;display:flex;justify-content:center}
 .note-hero .rating{text-decoration:none}
 .card-body .carte-public-titre{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:var(--ink);line-height:1.15;letter-spacing:-.01em;margin:0 0 .3em;flex:none}
@@ -1679,6 +1679,7 @@ svg{width:1.2em;height:1.2em;vertical-align:-.25em;flex:none}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .card-media img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.service-card .card-media img{aspect-ratio:2/1} /* même forme que les photos de PRO_PAGES : rien n'est coupé */
 .card-body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
 .card-body p{color:var(--muted);font-size:.97rem;flex:1}
 .icon{display:inline-flex;width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent-2);align-items:center;justify-content:center;margin-bottom:.4rem}
@@ -1712,7 +1713,7 @@ a.card-body{text-decoration:none;color:inherit}
 
 /* boutons avant / après (canapés) */
 .ba{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.ba-media{position:relative;aspect-ratio:3/2;background:var(--bg-alt)}
+.ba-media{position:relative;background:var(--bg-alt)}
 .ba .ba-img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transition:opacity .25s}
 .ba.is-apres .ba-avant{opacity:0}
 .ba-tag{position:absolute;top:.8rem;left:.8rem;background:rgba(var(--navy-rgb),.8);color:var(--bg);font-weight:700;font-size:.8rem;padding:.35em .7em;border-radius:999px;letter-spacing:.03em}
@@ -1724,10 +1725,8 @@ a.card-body{text-decoration:none;color:inherit}
 .ba-btn:focus-visible,.ba-fleche:focus-visible,.mat-tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .hero-media .ba{box-shadow:0 25px 60px rgba(var(--navy-rgb),.2)}
 .service-media .ba{box-shadow:var(--shadow)}
-.service-media .ba-media{aspect-ratio:1}
 .service-media .ba .ba-img{border-radius:0;box-shadow:none}
 .card-media .ba{border:0;border-radius:0}
-.card-media .ba-media{aspect-ratio:4/3}
 .ba-carrousel{margin-bottom:2rem}
 .ba-fleches{display:flex;justify-content:flex-end;gap:.5rem;margin-bottom:.8rem}
 .ba-fleches[hidden]{display:none}
@@ -1735,7 +1734,7 @@ a.card-body{text-decoration:none;color:inherit}
 .ba-fleche:hover:not(:disabled){border-color:var(--accent)}
 .ba-fleche:disabled{opacity:.4;cursor:default;box-shadow:none}
 .ba-bande{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.8rem;scrollbar-width:thin}
-.ba-bande .ba{flex:none;width:min(520px,84vw);scroll-snap-align:start}
+.ba-bande .ba{flex:none;width:min(380px,84vw);scroll-snap-align:start}
 .service-resultats{margin-top:3rem}
 
 /* results */
@@ -1843,7 +1842,7 @@ details p{margin:0 0 1.1rem;color:var(--muted)}
 /* services page */
 .service-block{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
 .service-block.reverse .service-media{order:2}
-.service-media img{border-radius:var(--radius);aspect-ratio:1;object-fit:cover;box-shadow:var(--shadow)}
+.service-media img{border-radius:var(--radius);box-shadow:var(--shadow)}
 .pricelist{list-style:none;padding:0;margin:1.2rem 0}
 .pricelist li{display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;align-items:center;padding:.9rem 0;border-top:1px solid var(--line)}
 .pricelist li:last-child{border-bottom:1px solid var(--line)}
