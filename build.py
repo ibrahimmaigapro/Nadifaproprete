@@ -4,6 +4,8 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://nadifaproprete.fr"
 PHONE_H = "06 47 27 10 62"; PHONE_T = "+33647271062"; WA = "33647271062"
 EMAIL = "nadifa.proprete@gmail.com"
+SIRET = "989 023 213 00022"
+SIEGE = "6 rue Robert Aron, 31100 Toulouse"  # seulement dans les mentions légales et la politique de confidentialité
 GBP = "https://www.google.com/maps?cid=6909362966415409349"
 # Médiateur de la consommation : à remplir après adhésion (nom, adresse postale, site). Tant que None, rien n'est affiché.
 MEDIATEUR = None  # ex. {"nom": "...", "adresse": "...", "site": "https://..."}
@@ -74,7 +76,7 @@ def head(title, desc, path, og_type="website", extra=""):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{BASE}/assets/img/og-image.jpg">
+<meta property="og:image" content="{BASE}/assets/img/og-image-canape.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -150,7 +152,7 @@ def footer():
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>© {YEAR} Nadifa Propreté · SIRET 989 023 213 00022</p>
+    <p>© {YEAR} Nadifa Propreté · SIRET {SIRET}</p>
   </div>
 </footer>
 <div class="mobile-bar" aria-label="Actions rapides">
@@ -240,7 +242,7 @@ LD_BUSINESS = f'''<script type="application/ld+json">
   "url": "{BASE}/",
   "telephone": "{PHONE_T}",
   "email": "{EMAIL}",
-  "image": "{BASE}/assets/img/og-image.jpg",
+  "image": "{BASE}/assets/img/og-image-canape.jpg",
   "logo": "{BASE}/assets/img/icon-512.png",
   "priceRange": "€€",
   "currenciesAccepted": "EUR",
@@ -976,6 +978,7 @@ SVC_PAGES = [
              "Nous venons avec le matériel : aspirateur professionnel, produits pour plastiques et machine d'injection-extraction pour les sièges et moquettes. Vous n'avez pas à vous déplacer en station."],
       included=["Aspiration complète de l'habitacle et du coffre","Dépoussiérage des plastiques, du tableau de bord, de la console et des aérateurs","Nettoyage des tapis de sol","Formule Premium : shampoing des sièges, tapis et moquettes par injection-extraction"],
       prices=PRIX_VOITURE,
+      resultats=resultats_voitures,
       price_note="Le tarif dépend de la taille du véhicule (citadine, berline, SUV, utilitaire) et de son état. Devis sur photo : le prix total vous est annoncé avant l'intervention.",
       faq=[("Où se fait le nettoyage ?","Là où la voiture est garée : devant chez vous, sur votre lieu de travail ou sur un parking, à Toulouse et dans les communes proches."),
            ("Combien de temps ça prend ?","Entre 45 minutes et 2 heures selon la formule, la taille du véhicule et son état."),
@@ -1039,7 +1042,7 @@ def page_service(d):
   </div>
 </section>
 '''
-        if d["icon"] == "car":
+        if "resultats" in d:
             haut_de_page += f'''
 <section class="section section-alt" id="resultats">
   <div class="wrap">
@@ -1047,7 +1050,7 @@ def page_service(d):
       <p class="eyebrow">Avant / après</p>
       <h2>Nos résultats sur des voitures</h2>
     </div>
-    {resultats_voitures()}
+    {d["resultats"]()}
   </div>
 </section>
 '''
@@ -1459,7 +1462,7 @@ def page_mentions():
 <section class="section">
   <div class="wrap narrow legal">
     <h2>Éditeur du site</h2>
-    <p>Nadifa Propreté<br>Ibrahim Maiga, entrepreneur individuel (micro-entreprise)<br>SIRET : 989 023 213 00022<br>Siège : 6 rue Robert Aron, 31100 Toulouse<br>Téléphone : <a href="tel:{PHONE_T}">{PHONE_H}</a> · E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a><br>Directeur de la publication : Ibrahim Maiga<br>TVA non applicable, article 293 B du CGI.</p>
+    <p>Nadifa Propreté<br>Ibrahim Maiga, entrepreneur individuel (micro-entreprise)<br>SIRET : {SIRET}<br>Siège : {SIEGE}<br>Téléphone : <a href="tel:{PHONE_T}">{PHONE_H}</a> · E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a><br>Directeur de la publication : Ibrahim Maiga<br>TVA non applicable, article 293 B du CGI.</p>
 
     <h2>Hébergement</h2>
     <p>GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
@@ -1498,7 +1501,7 @@ def page_confidentialite():
 <section class="section">
   <div class="wrap narrow legal">
     <h2>Qui est responsable de vos données ?</h2>
-    <p>Ibrahim Maiga, entrepreneur individuel exerçant sous le nom Nadifa Propreté, SIRET 989 023 213 00022, 6 rue Robert Aron, 31100 Toulouse. Contact : <a href="mailto:{EMAIL}">{EMAIL}</a> ou <a href="tel:{PHONE_T}">{PHONE_H}</a>.</p>
+    <p>Ibrahim Maiga, entrepreneur individuel exerçant sous le nom Nadifa Propreté, SIRET {SIRET}, {SIEGE}. Contact : <a href="mailto:{EMAIL}">{EMAIL}</a> ou <a href="tel:{PHONE_T}">{PHONE_H}</a>.</p>
 
     <h2>Quelles données, et d'où viennent-elles ?</h2>
     <ul>
