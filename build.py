@@ -15,7 +15,7 @@ ZONES = ["Toulouse (tous quartiers)","Blagnac","Colomiers","Tournefeuille","Cugn
 ZONES_TXT = ", ".join(ZONES[1:-1]) + " et " + ZONES[-1]
 # Règle de déplacement, reprise telle quelle partout où le site en parle (zone d'intervention et hors zone).
 DEPLACEMENT = ("Le déplacement est gratuit dans cette zone et jusqu'à 10 km autour. De 10 à 20 km autour, "
-               "il est facturé et annoncé dans le devis sur photo. Au-delà de 20 km, nous n'intervenons pas.")
+               "il est facturé et annoncé avec votre prix. Au-delà de 20 km, nous n'intervenons pas.")
 AREA_LD = ", ".join('{ "@type": "City", "name": "%s" }' % z.split(" (")[0] for z in ZONES)
 
 def wa(text):
@@ -187,7 +187,7 @@ def ld_offers(prestations, service_type):
 LD_GRILLE = ",\n      ".join(ld_offers(PRESTA_CANAPE, "Nettoyage de textile d'ameublement")
                               + ld_offers(PRESTA_TAPIS, "Nettoyage de tapis et moquettes")
                               + ld_offers(PRESTA_MATELAS, "Nettoyage de literie")
-                              + ld_offers(PRESTA_VOITURE, "Nettoyage automobile intérieur"))
+                              + ld_offers([(f"Nettoyage intérieur de voiture – {n}", d) for n, d in PRESTA_VOITURE], "Nettoyage automobile intérieur"))
 
 # ---------- JSON-LD ----------
 LD_BUSINESS = f'''<script type="application/ld+json">
@@ -470,7 +470,7 @@ def presta_row(name, detail):
 
 def prix_appel(avance=False):
     """À la place des prix : un encadré qui invite à appeler. `avance` : prestation qui donne droit aux 50 % (voir avance_immediate)."""
-    moitie = ' <a href="services.html#avance-immediate">50&nbsp;% déduits avec l\'avance immédiate</a>.' if avance else ""
+    moitie = ' Particuliers&nbsp;: <a href="services.html#avance-immediate">50&nbsp;% déduits avec l\'avance immédiate</a>, sous conditions.' if avance else ""
     return f'''<div class="prix-appel">
         <div><strong>Prix sur appel</strong><span>On vous donne votre prix au téléphone.{moitie}</span></div>
         <a class="btn btn-secondary" href="tel:{PHONE_T}">{ICON["phone"]} {PHONE_H}</a>
@@ -479,10 +479,11 @@ def prix_appel(avance=False):
 # ---------- 50 % avec l'avance immédiate ----------
 # Via la coopérative Unipros, déclarée services à la personne : Nadifa n'est pas elle-même déclarée, on le dit toujours comme ça.
 # Canapés, tapis et matelas dans le logement d'un particulier (confirmé à Ibrahim par Unipros le 30/12/2026). Ni voiture, ni professionnels.
-# Taux et plafond : https://www.service-public.gouv.fr/particuliers/vosdroits/F12 · fonctionnement : https://unipros.coop/avance-immediate-credit-impot-particulier/
+# Taux et plafond : https://www.service-public.gouv.fr/particuliers/vosdroits/F12 · fonctionnement : https://unipros.coop/avance-immediate-credit-impot-particulier/ et le mode d'emploi PDF d'Unipros (04/07/2022)
 AVANCE_CONDITIONS = ("Les particuliers, pour le nettoyage de canapés, de tapis et de matelas dans leur logement. "
                      "Le crédit d'impôt est de 50&nbsp;% des dépenses, jusqu'à 12&nbsp;000&nbsp;€ de dépenses par an dans le cas général, tous services à domicile compris "
-                     "(article 199 sexdecies du Code général des impôts). La voiture et les locaux professionnels n'y donnent pas droit.")
+                     "(article 199 sexdecies du Code général des impôts). La voiture et les locaux professionnels n'y donnent pas droit. "
+                     "Si vous touchez l'APA ou la PCH, l'avance immédiate peut ne pas être possible&nbsp;: demandez-nous.")
 AVANCE_COOP = "Service proposé via Unipros, coopérative déclarée services à la personne sous le numéro SAP850484650."
 AVANCE_PARTS = '''<div class="parts" role="img" aria-label="Sur votre devis : 50 % à votre charge, 50 % déduits en crédit d'impôt">
         <span class="part part-vous"><strong>50&nbsp;%</strong> Vous payez</span>
@@ -518,7 +519,7 @@ def avance_bandeau(img, alt, w, h):
         <a class="btn btn-primary" href="tel:{PHONE_T}">{ICON["phone"]} Appeler pour mon prix</a>
         <a class="btn btn-outline-light" href="services.html#avance-immediate">Comment ça marche</a>
       </div>
-      <p class="small avance-note">Sous conditions, dans la limite du plafond annuel. {AVANCE_COOP}</p>
+      <p class="small avance-note">Sous conditions, dans la limite du plafond annuel (12&nbsp;000&nbsp;€ de dépenses dans le cas général). {AVANCE_COOP}</p>
     </div>
     {avance_photo(img, alt, w, h)}
   </div>
@@ -541,7 +542,7 @@ AVANCE_ETAPES = [
     (etape_photo("travail-brossage", "Brossage d'un canapé en tissu par Nadifa Propreté, chez un client", 1400, 1050),
      "On nettoie chez vous","Votre canapé, votre tapis ou votre matelas, sur place."),
     (papier("Facture", [("Nettoyage", "100&nbsp;%", False), ("Crédit d'impôt", "−50&nbsp;%", False), ("Vous payez", "50&nbsp;%", True)]),
-     "Vous payez la moitié","L'Urssaf prélève seulement votre part. Le crédit d'impôt couvre le reste."),
+     "Vous payez la moitié","L'Urssaf vous envoie la demande de paiement par e-mail, puis prélève seulement votre part."),
 ]
 AVANCE_CARTES = [("nettoyage-canape-toulouse.html","Canapés et fauteuils","canape-boudins-entier","Canapé gris à boudins après nettoyage par Nadifa Propreté",1400,1050),
                  ("nettoyage-tapis-moquette-toulouse.html","Tapis et moquettes","tapis-rond-apres","Tapis rond bleu après nettoyage à domicile par Nadifa Propreté",1400,1400),
@@ -550,7 +551,7 @@ AVANCE_CARTES = [("nettoyage-canape-toulouse.html","Canapés et fauteuils","cana
 def avance_immediate():
     """Version complète, sur la page Particuliers."""
     etapes = "".join(f'<li><div class="etape-visuel">{v}</div><h3><span class="etape-num">{n}</span> {t}</h3><p>{x}</p></li>' for n, (v, t, x) in enumerate(AVANCE_ETAPES, 1))
-    cartes = "".join(f'''<a class="avance-carte" href="{lien}">{picture(img, alt, sizes="(max-width: 760px) 100vw, 33vw", w=w, h=h)}<span><strong>{nom}</strong><em>−50&nbsp;%</em></span></a>''' for lien, nom, img, alt, w, h in AVANCE_CARTES)
+    cartes = "".join(f'''<a class="avance-carte" href="{lien}">{picture(img, alt, sizes="(max-width: 860px) 100vw, 33vw", w=w, h=h)}<span><strong>{nom}</strong><em>−50&nbsp;%</em></span></a>''' for lien, nom, img, alt, w, h in AVANCE_CARTES)
     return f'''
 <section class="section section-dark avance" id="avance-immediate">
   <div class="wrap">
@@ -563,20 +564,20 @@ def avance_immediate():
         <div class="hero-actions">
           <a class="btn btn-primary" href="tel:{PHONE_T}">{ICON["phone"]} Appeler pour mon prix</a>
         </div>
-        <p class="small avance-note">{AVANCE_COOP}</p>
+        <p class="small avance-note">Sous conditions&nbsp;: voir «&nbsp;Qui y a droit&nbsp;?&nbsp;» plus bas. {AVANCE_COOP}</p>
       </div>
       {avance_photo(*PHOTO_TRAVAIL)}
     </div>
     <ol class="avance-etapes">{etapes}</ol>
     <div class="avance-cartes">{cartes}</div>
-    <p class="small avance-note"><strong>Qui y a droit ?</strong> {AVANCE_CONDITIONS}</p>
+    <p class="small avance-note"><strong>Qui y a droit ?</strong> {AVANCE_CONDITIONS} L'image du matelas est une illustration.</p>
   </div>
 </section>
 '''
 
 def page_services():
     h = head("Services : canapé, tapis, matelas, voiture à Toulouse | Nadifa Propreté",
-             "Nettoyage à domicile à Toulouse : canapés, fauteuils, tapis, moquettes et matelas. Intérieur de voiture. 50 % déduits avec l'avance immédiate. Prix sur appel.",
+             "Nettoyage à Toulouse, prix sur appel. Particuliers : avance immédiate de 50 % sur canapés, tapis et matelas, sous conditions. Aussi : intérieur de voiture.",
              "services.html", extra=breadcrumb("Services","services.html"))
     # Les pages ouvertes aussi aux particuliers (vitres, fin de chantier, déménagement) : mêmes pages que côté Professionnels.
     cartes_particuliers = "".join(carte_pro(d, d.get("card_particuliers", d["card"])) for d in PRO_PAGES if d.get("particuliers"))
@@ -591,7 +592,7 @@ def page_services():
       <a class="btn btn-ghost" href="{WA_DEVIS}" target="_blank" rel="noopener">{ICON["wa"]} Envoyer une photo</a>
     </div>
     <ul class="hero-proof">
-      <li>{ICON["check"]} 50&nbsp;% avec l'avance immédiate</li>
+      <li>{ICON["check"]} Canapé, tapis, matelas&nbsp;: 50&nbsp;% avec l'avance immédiate, sous conditions</li>
       <li>{ICON["check"]} Intervention sous 48 h</li>
       <li>{ICON["check"]} Déplacement gratuit à 10 km</li>
       <li>{ICON["check"]} Avis Google 5/5</li>
@@ -979,7 +980,7 @@ SVC_PAGES = [
       img_alt="Buse d'injection-extraction sur un canapé en tissu clair pendant le nettoyage",
       hero_img="canape-page-hero", hero_alt="Canapé gris à boudins après nettoyage à domicile par Nadifa Propreté à Toulouse",
       title="Nettoyage canapé à domicile à Toulouse | Nadifa Propreté",
-      desc="Nettoyage de canapé et fauteuil à domicile à Toulouse, en tissu ou en cuir. 50 % déduits avec l'avance immédiate. Prix sur appel.",
+      desc="Nettoyage de canapé et fauteuil à domicile à Toulouse, tissu ou cuir. Particuliers : avance immédiate de 50 %, sous conditions. Prix sur appel.",
       h1="Nettoyage de canapé à domicile à Toulouse",
       lead="Tissu, microfibre, velours, lin ou cuir : votre canapé est nettoyé en profondeur chez vous. Vous appelez, on vous donne votre prix, nous venons sous 48 h.",
       stype="Nettoyage de textile d'ameublement",
@@ -995,7 +996,7 @@ SVC_PAGES = [
  dict(path="nettoyage-tapis-moquette-toulouse.html", crumb="Nettoyage de tapis et moquette", icon="rug", img="tapis",
       img_alt="Tapis de salon bleu à médaillon nettoyé à domicile par Nadifa Propreté à Toulouse",
       title="Nettoyage tapis et moquette à domicile à Toulouse | Nadifa Propreté",
-      desc="Nettoyage de tapis et moquette à domicile à Toulouse, sans emporter le tapis. 50 % déduits avec l'avance immédiate. Prix sur appel.",
+      desc="Nettoyage de tapis et moquette à domicile à Toulouse, sur place. Particuliers : avance immédiate de 50 %, sous conditions. Prix sur appel.",
       h1="Nettoyage de tapis et moquette à domicile à Toulouse",
       lead="Votre tapis est nettoyé chez vous, sans l'emporter : dépoussiérage, injection-extraction, remise en forme des fibres. Pour les moquettes, comptez environ une heure par pièce.",
       stype="Nettoyage de tapis et moquettes",
@@ -1011,7 +1012,7 @@ SVC_PAGES = [
  dict(path="nettoyage-matelas-toulouse.html", crumb="Nettoyage de matelas", icon="bed", img="matelas",
       img_alt="Illustration : aspirateur sur un matelas blanc",
       title="Nettoyage matelas à domicile à Toulouse | Nadifa Propreté",
-      desc="Nettoyage de matelas à domicile à Toulouse : sec le soir même. 50 % déduits avec l'avance immédiate. Prix sur appel.",
+      desc="Nettoyage de matelas à domicile à Toulouse : sec le soir même. Particuliers : avance immédiate de 50 %, sous conditions. Prix sur appel.",
       h1="Nettoyage de matelas à domicile à Toulouse",
       lead="Traces de transpiration, auréoles, poussière et acariens : le matelas est nettoyé chez vous, sur la face de couchage, puis séché par extraction. Vous dormez dessus le soir même.",
       stype="Nettoyage de literie",
@@ -1067,7 +1068,7 @@ def page_service(d):
       {fil_ariane}
       <h1>{d["h1"]}</h1>
       <p class="lead">{d["lead"]}</p>
-      <p class="page-hero-prix">Prix sur appel · 50&nbsp;% avec l'avance immédiate</p>
+      <p class="page-hero-prix">Prix sur appel · 50&nbsp;% avec l'avance immédiate pour les particuliers, sous conditions</p>
       {actions}
     </div>
   </div>
@@ -1550,7 +1551,7 @@ def page_confidentialite():
              "politique-confidentialite.html", extra='<meta name="robots" content="noindex, follow">\n')
     body = f'''
 <section class="page-head">
-  <div class="wrap"><p class="eyebrow">Informations</p><h1>Politique de confidentialité</h1><p class="lead">Mise à jour le 27 décembre 2026.</p></div>
+  <div class="wrap"><p class="eyebrow">Informations</p><h1>Politique de confidentialité</h1><p class="lead">Mise à jour le 30 décembre 2026.</p></div>
 </section>
 <section class="section">
   <div class="wrap narrow legal">
@@ -1580,6 +1581,7 @@ def page_confidentialite():
       <li>Cloudflare : l'affichage de cet outil sur nos téléphones.</li>
       <li>Google : messagerie e-mail, agenda des interventions, réception des formulaires publicitaires et copies de sauvegarde.</li>
       <li>WhatsApp et Meta Platforms Ireland : messagerie, publicités et formulaires publicitaires.</li>
+      <li>Unipros et l'Urssaf : seulement si vous demandez l'avance immédiate du crédit d'impôt, pour votre inscription, la facture et le paiement. Chacun applique sa propre politique de confidentialité.</li>
       <li>Telegram : alertes et planning internes à notre équipe.</li>
       <li>GitHub : hébergement du site, qui peut conserver des journaux techniques de connexion, et suivi interne de notre travail.</li>
     </ul>
@@ -1927,8 +1929,8 @@ details p{margin:0 0 1.1rem;color:var(--muted)}
 .part-vous{background:var(--bg);color:var(--ink)}
 .part-etat{background:var(--accent);color:var(--navy)}
 .avance-photo{position:relative}
-.avance-photo img{width:100%;border-radius:var(--radius);box-shadow:0 25px 60px rgba(0,0,0,.35)}
-.macaron{position:absolute;right:-1.2rem;top:-1.6rem;width:148px;height:148px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+.avance-photo img{width:100%;border-radius:var(--radius);box-shadow:0 25px 60px rgba(var(--navy-rgb),.6)}
+.macaron{position:absolute;right:-1.2rem;top:-1.6rem;width:148px;height:148px;filter:drop-shadow(0 10px 20px rgba(var(--navy-rgb),.5))}
 .mac-fond{fill:var(--accent);stroke:var(--bg);stroke-width:4}
 .mac-centre{fill:var(--bg)}
 .mac-tour{font-size:17px;font-weight:800;letter-spacing:1.5px;fill:var(--navy)}

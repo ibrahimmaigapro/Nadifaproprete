@@ -314,8 +314,8 @@ details p{margin:0 0 1.1rem;color:var(--muted)}
 .part-vous{background:var(--bg);color:var(--ink)}
 .part-etat{background:var(--accent);color:var(--navy)}
 .avance-photo{position:relative}
-.avance-photo img{width:100%;border-radius:var(--radius);box-shadow:0 25px 60px rgba(0,0,0,.35)}
-.macaron{position:absolute;right:-1.2rem;top:-1.6rem;width:148px;height:148px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+.avance-photo img{width:100%;border-radius:var(--radius);box-shadow:0 25px 60px rgba(var(--navy-rgb),.6)}
+.macaron{position:absolute;right:-1.2rem;top:-1.6rem;width:148px;height:148px;filter:drop-shadow(0 10px 20px rgba(var(--navy-rgb),.5))}
 .mac-fond{fill:var(--accent);stroke:var(--bg);stroke-width:4}
 .mac-centre{fill:var(--bg)}
 .mac-tour{font-size:17px;font-weight:800;letter-spacing:1.5px;fill:var(--navy)}
