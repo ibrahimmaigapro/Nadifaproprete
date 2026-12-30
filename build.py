@@ -416,6 +416,7 @@ def page_index():
     <h1>Le nettoyage soigné à Toulouse, pour professionnels et particuliers</h1>
     <p class="lead"><strong>Pour les professionnels :</strong> ménage de bureaux et de locaux, fin de chantier, vitres, remise en état après déménagement et autres demandes.<br><strong>Pour les particuliers :</strong> canapés, tapis, matelas, intérieurs de voiture et autres demandes, nettoyés à domicile.</p>
     <p class="badge-zone">{ICON["pin"]} Toulouse et jusqu'à 20 km autour</p>
+    <a class="hero-avance" href="services.html#avance-immediate">{MACARON}<span><strong>50&nbsp;% pour les particuliers</strong> Canapé, tapis, matelas, sous conditions. Via Unipros.</span></a>
     {actions}
     <p class="note-hero"><a class="rating" href="#avis">{ICON["star"]*5} <span>5/5 sur Google</span></a></p>
   </div>
@@ -493,13 +494,14 @@ AVANCE_PARTS = '''<div class="parts" role="img" aria-label="Sur votre devis : 50
 # Vraies photos d'une intervention Nadifa, tirées d'une vidéo (gants et machine, jamais de visage).
 PHOTO_TRAVAIL = ("travail-extraction", "Nettoyage d'un canapé en tissu à l'injection-extraction par Nadifa Propreté, chez un client", 1400, 1400)
 
-# Macaron maison aux couleurs de Nadifa. À remplacer par le logo « avance immédiate » quand Ibrahim l'aura fourni.
-MACARON = '''<svg class="macaron" viewBox="0 0 200 200" role="img" aria-label="Crédit d'impôt 50 %, avance immédiate">
-        <defs><path id="mac-haut" d="M100 100m-74 0a74 74 0 0 1 148 0"/><path id="mac-bas" d="M100 100m-86 0a86 86 0 0 0 172 0"/></defs>
-        <circle class="mac-fond" cx="100" cy="100" r="98"/><circle class="mac-centre" cx="100" cy="100" r="62"/>
+# Logo « Services à la personne 50 % » fourni par Ibrahim, avec « Crédit d'impôt, avance immédiate » autour, aux couleurs de Nadifa.
+# Le logo désigne la coopérative Unipros, déclarée services à la personne : la mention « via Unipros » reste toujours à côté.
+MACARON = '''<svg class="macaron" viewBox="0 0 200 200" role="img" aria-label="Services à la personne : crédit d'impôt de 50 %, avance immédiate">
+        <defs><path id="mac-haut" d="M100 100m-77 0a77 77 0 0 1 154 0"/><path id="mac-bas" d="M100 100m-89 0a89 89 0 0 0 178 0"/></defs>
+        <circle class="mac-fond" cx="100" cy="100" r="98"/><circle class="mac-centre" cx="100" cy="100" r="70"/>
         <text class="mac-tour"><textPath href="#mac-haut" startOffset="50%" text-anchor="middle">CRÉDIT D'IMPÔT</textPath></text>
         <text class="mac-tour"><textPath href="#mac-bas" startOffset="50%" text-anchor="middle">AVANCE IMMÉDIATE</textPath></text>
-        <text class="mac-chiffre" x="100" y="116" text-anchor="middle">50 %</text>
+        <image href="assets/img/logo-services-a-la-personne-50.webp" x="36" y="68.5" width="128" height="63.3"/>
       </svg>'''
 
 def avance_photo(img, alt, w, h):
@@ -1930,11 +1932,25 @@ details p{margin:0 0 1.1rem;color:var(--muted)}
 .part-etat{background:var(--accent);color:var(--navy)}
 .avance-photo{position:relative}
 .avance-photo img{width:100%;border-radius:var(--radius);box-shadow:0 25px 60px rgba(var(--navy-rgb),.6)}
-.macaron{position:absolute;right:-1.2rem;top:-1.6rem;width:148px;height:148px;filter:drop-shadow(0 10px 20px rgba(var(--navy-rgb),.5))}
-.mac-fond{fill:var(--accent);stroke:var(--bg);stroke-width:4}
+.macaron{position:absolute;right:-1.2rem;top:-1.6rem;width:172px;height:172px;filter:drop-shadow(0 10px 20px rgba(var(--navy-rgb),.5))}
+.mac-fond{fill:var(--accent);stroke:var(--bg);stroke-width:3}
 .mac-centre{fill:var(--bg)}
 .mac-tour{font-size:17px;font-weight:800;letter-spacing:1.5px;fill:var(--navy)}
-.mac-chiffre{font-size:46px;font-weight:800;fill:var(--navy)}
+.hero-avance{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.2rem;color:var(--muted);text-decoration:none;text-align:left;font-size:.92rem;line-height:1.4}
+.hero-avance .macaron{position:static;flex:none;width:150px;height:150px;filter:drop-shadow(0 8px 16px rgba(var(--navy-rgb),.2))}
+.hero-avance span{max-width:11rem}
+.hero-avance strong{display:block;color:var(--ink);font-size:1rem}
+.hero-avance:hover strong{color:var(--accent-ink)}
+.hero-avance:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:var(--radius)}
+@media (min-width:1100px){ /* à droite des boutons, sous le texte */
+  .hero .wrap{position:relative}
+  .hero-avance{position:absolute;right:-7rem;bottom:-2rem;margin:0;flex-direction:column;gap:.3rem;text-align:center;font-size:.85rem}
+  .hero-avance span{max-width:13rem}
+}
+@media (min-width:1360px){ /* grand écran : à côté du texte, plus grand */
+  .hero-avance{right:-15rem;bottom:auto;top:5.5rem;gap:.6rem;font-size:.92rem}
+  .hero-avance .macaron{width:210px;height:210px}
+}
 .avance-etapes{list-style:none;padding:0;margin:3.5rem 0 2.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
 .etape-visuel{aspect-ratio:4/3;margin-bottom:1rem;border-radius:var(--radius);overflow:hidden;background:var(--accent-soft)}
 .etape-visuel img{width:100%;height:100%;object-fit:cover}
@@ -1955,9 +1971,9 @@ details p{margin:0 0 1.1rem;color:var(--muted)}
 .avance a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (max-width:1100px){.avance-etapes{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){
-  .avance-grille{grid-template-columns:1fr;gap:2rem}
+  .avance-grille{grid-template-columns:1fr;gap:3.2rem}
   .avance-photo>img{aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
-  .macaron{right:.8rem;top:-2.2rem;width:124px;height:124px}
+  .macaron{right:.6rem;top:-2.4rem;width:146px;height:146px}
   .avance-cartes{grid-template-columns:1fr;gap:1rem}
 }
 @media (max-width:560px){.avance-etapes{grid-template-columns:1fr;margin-top:2.5rem}.papier-feuille{font-size:1.05rem}.papier-titre,.papier-total{font-size:1.25rem}.papier-ligne{padding:.6rem 0}.part{padding:.9rem 1rem;font-size:.95rem}}
