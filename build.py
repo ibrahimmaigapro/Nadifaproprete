@@ -164,71 +164,30 @@ def footer():
 </html>
 '''
 
-# ---------- Grille de prix ----------
-# Une liste par catégorie : (prestation, détail, prix). Reprise telle quelle sur la page Services, sur la page
-# de la catégorie et dans les informations lues par Google : un prix s'écrit ici, et dans la description Google de la page.
-PRIX_CANAPE = [("Canapé 2 ou 3 places","Assise, dossier et accoudoirs. Tissu ou cuir.","69 €"),
-               ("Canapé 4 ou 5 places ou d'angle","Méridienne comprise. Tissu ou cuir.","79 €"),
-               ("Fauteuil","Fauteuil de salon, chaise en tissu, tête de lit.","25 €")]
-PRIX_MATELAS = [("Matelas 1 place","Une face.","45 €"),
-                ("Matelas 2 places","Une face.","55 €"),
-                ("Matelas king size","180 × 200 cm et plus, une face.","65 €")]
-PRIX_TAPIS = [("Petit tapis","Jusqu'à 2 × 2 m.","35 €"),
-              ("Grand tapis","Jusqu'à 2 × 3 m.","45 €"),
-              ("Tapis plus grand que 2 × 3 m","Prix selon les dimensions.","Sur devis"),
-              ("Moquette","Chambre, salon, bureau, escalier.","8 €/m²")]
-PRIX_VOITURE = [("Formule Basique","Aspiration complète de l'habitacle, dépoussiérage des plastiques, du tableau de bord et des aérateurs.","À partir de 50 €"),
-                ("Formule Premium","Formule Basique + shampoing des sièges, tapis de sol et moquettes par injection-extraction.","À partir de 70 €")]
+# ---------- Prestations ----------
+# Une liste par catégorie : (prestation, détail). Reprise telle quelle sur la page Services, sur la page de la catégorie
+# et dans les informations lues par Google. Aucun prix sur le site : le prix se donne au téléphone (choix d'Ibrahim, 30/12/2026).
+PRESTA_CANAPE = [("Canapé 2 ou 3 places","Assise, dossier et accoudoirs. Tissu ou cuir."),
+                 ("Canapé 4 ou 5 places ou d'angle","Méridienne comprise. Tissu ou cuir."),
+                 ("Fauteuil","Fauteuil de salon, chaise en tissu, tête de lit.")]
+PRESTA_MATELAS = [("Matelas 1 place","Une face."),
+                  ("Matelas 2 places","Une face."),
+                  ("Matelas king size","180 × 200 cm et plus, une face.")]
+PRESTA_TAPIS = [("Petit tapis","Jusqu'à 2 × 2 m."),
+                ("Grand tapis","Jusqu'à 2 × 3 m."),
+                ("Tapis plus grand que 2 × 3 m","Indiquez-nous ses dimensions."),
+                ("Moquette","Chambre, salon, bureau, escalier.")]
+PRESTA_VOITURE = [("Formule Basique","Aspiration complète de l'habitacle, dépoussiérage des plastiques, du tableau de bord et des aérateurs."),
+                  ("Formule Premium","Formule Basique + shampoing des sièges, tapis de sol et moquettes par injection-extraction.")]
 
-# ---------- Remise multi-prestations ----------
-# Règle de la Finance : −15 % sur le total des prestations dès 2 prestations dans la même intervention, voiture comprise ;
-# le total est arrondi à l'euro du dessous. Les exemples du site sont calculés ici à partir de la grille de prix et de ce
-# pourcentage : ils ne peuvent pas s'en écarter si un prix ou la remise change.
-REMISE_POURCENT = 15
+def ld_offers(prestations, service_type):
+    """Offres lues par Google, une par prestation, sans prix."""
+    return [f'{{ "@type": "Offer", "itemOffered": {{ "@type": "Service", "name": "{name}", "serviceType": "{service_type}" }} }}' for name, _ in prestations]
 
-def montant(prix):
-    """« 69 € » ou « À partir de 70 € » -> 69 ou 70. Une ligne sans montant (« Sur devis », « 8 €/m² ») n'a pas de total."""
-    m = re.fullmatch(r"(?:À partir de )?(\d+) €", prix)
-    if not m:
-        raise ValueError(f"Prix inutilisable pour un exemple de remise : « {prix} »")
-    return int(m.group(1))
-
-def ligne(grille, nom):
-    """La ligne de la grille qui porte ce nom : le site ne se fabrique plus si elle change de nom."""
-    for l in grille:
-        if l[0] == nom:
-            return l
-    raise ValueError(f"Prestation absente de la grille : « {nom} »")
-
-def remise_exemple(titre, lignes):
-    """Une ligne de prix pour la page Services : le total sans remise, puis le total remisé (arrondi à l'euro du dessous).
-    Si une ligne est un prix de départ (« À partir de »), le total l'est aussi."""
-    montants = [montant(p) for _, _, p in lignes]
-    depart = any(p.startswith("À partir de") for _, _, p in lignes)
-    sans = sum(montants)
-    avec = sans * (100 - REMISE_POURCENT) // 100  # calcul entier : pas d'erreur d'arrondi
-    detail = " + ".join(f"{m} €" for m in montants) + f" = {sans} € sans remise{' (prix de départ)' if depart else ''}, avec la remise :"
-    return price_row(titre, detail, ("À partir de " if depart else "") + f"{avec} €")
-
-def ld_offers(prices, service_type):
-    """Offres lues par Google, une par ligne de prix : « 69 € », ou « 8 €/m² » (prix au m²). Une ligne sans montant (sur devis) reste sans prix."""
-    out = []
-    for name, _, price in prices:
-        m = re.fullmatch(r"(?P<euros>\d+) €(?P<m2>/m²)?", price)
-        if m and m["m2"]:
-            spec = f'"priceSpecification": {{ "@type": "UnitPriceSpecification", "price": "{m["euros"]}", "priceCurrency": "EUR", "unitText": "m²" }}, '
-        elif m:
-            spec = f'"price": "{m["euros"]}", "priceCurrency": "EUR", '
-        elif price == "Sur devis":
-            spec = ""
-        else:  # un prix mal tapé donnerait en silence une offre sans prix
-            raise ValueError(f"Prix illisible pour Google : « {price} » ({name})")
-        out.append(f'{{ "@type": "Offer", {spec}"itemOffered": {{ "@type": "Service", "name": "{name}", "serviceType": "{service_type}" }} }}')
-    return out
-
-LD_GRILLE = ",\n      ".join(ld_offers(PRIX_CANAPE, "Nettoyage de textile d'ameublement")
-                              + ld_offers(PRIX_TAPIS, "Nettoyage de tapis et moquettes")
-                              + ld_offers(PRIX_MATELAS, "Nettoyage de literie"))
+LD_GRILLE = ",\n      ".join(ld_offers(PRESTA_CANAPE, "Nettoyage de textile d'ameublement")
+                              + ld_offers(PRESTA_TAPIS, "Nettoyage de tapis et moquettes")
+                              + ld_offers(PRESTA_MATELAS, "Nettoyage de literie")
+                              + ld_offers(PRESTA_VOITURE, "Nettoyage automobile intérieur"))
 
 # ---------- JSON-LD ----------
 LD_BUSINESS = f'''<script type="application/ld+json">
@@ -254,9 +213,7 @@ LD_BUSINESS = f'''<script type="application/ld+json">
   "hasOfferCatalog": {{
     "@type": "OfferCatalog", "name": "Prestations de nettoyage",
     "itemListElement": [
-      {LD_GRILLE},
-      {{ "@type": "Offer", "priceSpecification": {{ "@type": "PriceSpecification", "minPrice": "50", "priceCurrency": "EUR" }}, "itemOffered": {{ "@type": "Service", "name": "Nettoyage intérieur de voiture – Formule Basique", "serviceType": "Nettoyage automobile intérieur" }} }},
-      {{ "@type": "Offer", "priceSpecification": {{ "@type": "PriceSpecification", "minPrice": "70", "priceCurrency": "EUR" }}, "itemOffered": {{ "@type": "Service", "name": "Nettoyage intérieur de voiture – Formule Premium", "serviceType": "Nettoyage automobile intérieur" }} }}
+      {LD_GRILLE}
     ]
   }}
 }}
@@ -273,7 +230,7 @@ def breadcrumb(name, path):
 
 # ---------- Reusable blocks ----------
 def cta_band(titre="Envoyez une photo, on vous rappelle rapidement",
-             texte="Envoyez une photo de votre canapé, tapis, matelas ou véhicule sur WhatsApp : vous recevez le tarif exact avant toute intervention.",
+             texte="Envoyez une photo de votre canapé, tapis, matelas ou véhicule sur WhatsApp, ou appelez-nous : on vous donne votre prix au téléphone.",
              wa_lien=None, bouton="Envoyer une photo"):
     wa_lien = wa_lien or WA_DEVIS
     return f'''<section class="cta-band">
@@ -339,7 +296,8 @@ RESULTATS_CANAPE = [
 TAILLE_BLOC = "(max-width: 900px) 100vw, 40vw"
 
 def carrousel_canapes():
-    cartes = "".join(avant_apres(*resultat) for resultat in RESULTATS_CANAPE)
+    # Le canapé beige est recadré par le haut (on y voyait un ventilateur) : photos de 1400 × 1650 au lieu de 1400 × 1866.
+    cartes = "".join(avant_apres(*resultat, h=1650 if resultat[0] == "canape-beige-avant" else 1866) for resultat in RESULTATS_CANAPE)
     return f'''<div class="ba-carrousel">
       <div class="ba-fleches" hidden>
         <button type="button" class="ba-fleche ba-prev" aria-label="Résultat précédent">{ICON["prev"]}</button>
@@ -469,6 +427,7 @@ def page_index():
     {actions}
   </div>
 </section>
+{avance_bandeau(*PHOTO_TRAVAIL)}
 
 <section class="section section-alt" id="avis">
   <div class="wrap">
@@ -506,13 +465,118 @@ def page_index():
     return h + header("./") + body + footer()
 
 # ---------- SERVICES ----------
-def price_row(name, detail, price, note=""):
-    p = f'<span class="price">{price}</span>'
-    return f'<li><div><strong>{name}</strong><span class="muted">{detail}</span></div>{p}{f"<em>{note}</em>" if note else ""}</li>'
+def presta_row(name, detail):
+    return f'<li><div><strong>{name}</strong><span class="muted">{detail}</span></div></li>'
+
+def prix_appel(avance=False):
+    """À la place des prix : un encadré qui invite à appeler. `avance` : prestation qui donne droit aux 50 % (voir avance_immediate)."""
+    moitie = ' <a href="services.html#avance-immediate">50&nbsp;% déduits avec l\'avance immédiate</a>.' if avance else ""
+    return f'''<div class="prix-appel">
+        <div><strong>Prix sur appel</strong><span>On vous donne votre prix au téléphone.{moitie}</span></div>
+        <a class="btn btn-secondary" href="tel:{PHONE_T}">{ICON["phone"]} {PHONE_H}</a>
+      </div>'''
+
+# ---------- 50 % avec l'avance immédiate ----------
+# Via la coopérative Unipros, déclarée services à la personne : Nadifa n'est pas elle-même déclarée, on le dit toujours comme ça.
+# Canapés, tapis et matelas dans le logement d'un particulier (confirmé à Ibrahim par Unipros le 30/12/2026). Ni voiture, ni professionnels.
+# Taux et plafond : https://www.service-public.gouv.fr/particuliers/vosdroits/F12 · fonctionnement : https://unipros.coop/avance-immediate-credit-impot-particulier/
+AVANCE_CONDITIONS = ("Les particuliers, pour le nettoyage de canapés, de tapis et de matelas dans leur logement. "
+                     "Le crédit d'impôt est de 50&nbsp;% des dépenses, jusqu'à 12&nbsp;000&nbsp;€ de dépenses par an dans le cas général, tous services à domicile compris "
+                     "(article 199 sexdecies du Code général des impôts). La voiture et les locaux professionnels n'y donnent pas droit.")
+AVANCE_COOP = "Service proposé via Unipros, coopérative déclarée services à la personne sous le numéro SAP850484650."
+AVANCE_PARTS = '''<div class="parts" role="img" aria-label="Sur votre devis : 50 % à votre charge, 50 % déduits en crédit d'impôt">
+        <span class="part part-vous"><strong>50&nbsp;%</strong> Vous payez</span>
+        <span class="part part-etat"><strong>50&nbsp;%</strong> Crédit d'impôt déduit</span>
+      </div>'''
+
+# Vraies photos d'une intervention Nadifa, tirées d'une vidéo (gants et machine, jamais de visage).
+PHOTO_TRAVAIL = ("travail-extraction", "Nettoyage d'un canapé en tissu à l'injection-extraction par Nadifa Propreté, chez un client", 1400, 1400)
+
+# Macaron maison aux couleurs de Nadifa. À remplacer par le logo « avance immédiate » quand Ibrahim l'aura fourni.
+MACARON = '''<svg class="macaron" viewBox="0 0 200 200" role="img" aria-label="Crédit d'impôt 50 %, avance immédiate">
+        <defs><path id="mac-haut" d="M100 100m-74 0a74 74 0 0 1 148 0"/><path id="mac-bas" d="M100 100m-86 0a86 86 0 0 0 172 0"/></defs>
+        <circle class="mac-fond" cx="100" cy="100" r="98"/><circle class="mac-centre" cx="100" cy="100" r="62"/>
+        <text class="mac-tour"><textPath href="#mac-haut" startOffset="50%" text-anchor="middle">CRÉDIT D'IMPÔT</textPath></text>
+        <text class="mac-tour"><textPath href="#mac-bas" startOffset="50%" text-anchor="middle">AVANCE IMMÉDIATE</textPath></text>
+        <text class="mac-chiffre" x="100" y="116" text-anchor="middle">50 %</text>
+      </svg>'''
+
+def avance_photo(img, alt, w, h):
+    return f'''<div class="avance-photo">{picture(img, alt, sizes="(max-width: 860px) 100vw, 36vw", w=w, h=h)}{MACARON}</div>'''
+
+def avance_bandeau(img, alt, w, h):
+    """Version courte, sur l'accueil et les pages canapé, tapis et matelas ; le détail est sur la page Particuliers."""
+    return f'''
+<section class="section section-dark avance">
+  <div class="wrap avance-grille">
+    <div>
+      <p class="eyebrow">Pour les particuliers</p>
+      <h2>Payez seulement la moitié de votre devis</h2>
+      <p>Canapé, tapis ou matelas nettoyé chez vous&nbsp;: avec la coopérative Unipros, l'avance immédiate déduit tout de suite votre crédit d'impôt de 50&nbsp;%. Vous n'avancez pas l'autre moitié.</p>
+      {AVANCE_PARTS}
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:{PHONE_T}">{ICON["phone"]} Appeler pour mon prix</a>
+        <a class="btn btn-outline-light" href="services.html#avance-immediate">Comment ça marche</a>
+      </div>
+      <p class="small avance-note">Sous conditions, dans la limite du plafond annuel. {AVANCE_COOP}</p>
+    </div>
+    {avance_photo(img, alt, w, h)}
+  </div>
+</section>
+'''
+
+def papier(titre, lignes):
+    """Un petit document dessiné (inscription, facture), à la place d'une icône. Décoratif : le texte de l'étape dit la même chose."""
+    corps = "".join(f'<span class="papier-ligne{" papier-total" if fort else ""}"><span>{g}</span><b>{d}</b></span>' for g, d, fort in lignes)
+    return f'<div class="papier" aria-hidden="true"><div class="papier-feuille"><span class="papier-titre">{titre}</span>{corps}</div></div>'
+
+def etape_photo(img, alt, w, h):
+    return picture(img, alt, sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 25vw", w=w, h=h)
+
+AVANCE_ETAPES = [
+    (etape_photo("canape-marine-avant", "Grand canapé bleu marine taché, avant nettoyage", 1400, 1866),
+     "Vous appelez","Dites-nous ce qu'il y a à nettoyer. On vous donne votre prix, et la part qui reste à votre charge."),
+    (papier("Inscription", [("Votre nom", ICON["check"], False), ("Votre accord", ICON["check"], False), ("Compte Urssaf", ICON["check"], False)]),
+     "On vous inscrit","Avec votre accord, via Unipros. Vous activez ensuite votre compte Urssaf."),
+    (etape_photo("travail-brossage", "Brossage d'un canapé en tissu par Nadifa Propreté, chez un client", 1400, 1050),
+     "On nettoie chez vous","Votre canapé, votre tapis ou votre matelas, sur place."),
+    (papier("Facture", [("Nettoyage", "100&nbsp;%", False), ("Crédit d'impôt", "−50&nbsp;%", False), ("Vous payez", "50&nbsp;%", True)]),
+     "Vous payez la moitié","L'Urssaf prélève seulement votre part. Le crédit d'impôt couvre le reste."),
+]
+AVANCE_CARTES = [("nettoyage-canape-toulouse.html","Canapés et fauteuils","canape-boudins-entier","Canapé gris à boudins après nettoyage par Nadifa Propreté",1400,1050),
+                 ("nettoyage-tapis-moquette-toulouse.html","Tapis et moquettes","tapis-rond-apres","Tapis rond bleu après nettoyage à domicile par Nadifa Propreté",1400,1400),
+                 ("nettoyage-matelas-toulouse.html","Matelas","matelas","Illustration : aspirateur sur un matelas blanc",1024,1024)]
+
+def avance_immediate():
+    """Version complète, sur la page Particuliers."""
+    etapes = "".join(f'<li><div class="etape-visuel">{v}</div><h3><span class="etape-num">{n}</span> {t}</h3><p>{x}</p></li>' for n, (v, t, x) in enumerate(AVANCE_ETAPES, 1))
+    cartes = "".join(f'''<a class="avance-carte" href="{lien}">{picture(img, alt, sizes="(max-width: 760px) 100vw, 33vw", w=w, h=h)}<span><strong>{nom}</strong><em>−50&nbsp;%</em></span></a>''' for lien, nom, img, alt, w, h in AVANCE_CARTES)
+    return f'''
+<section class="section section-dark avance" id="avance-immediate">
+  <div class="wrap">
+    <div class="avance-grille">
+      <div>
+        <p class="eyebrow">Avance immédiate</p>
+        <h2>Payez seulement la moitié de votre devis</h2>
+        <p>Pour le nettoyage de votre canapé, de votre tapis ou de votre matelas à domicile, vous avez droit à un crédit d'impôt de 50&nbsp;%. Avec l'avance immédiate, proposée via la coopérative Unipros, il est déduit tout de suite. Vous n'attendez pas votre déclaration de revenus.</p>
+        {AVANCE_PARTS}
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:{PHONE_T}">{ICON["phone"]} Appeler pour mon prix</a>
+        </div>
+        <p class="small avance-note">{AVANCE_COOP}</p>
+      </div>
+      {avance_photo(*PHOTO_TRAVAIL)}
+    </div>
+    <ol class="avance-etapes">{etapes}</ol>
+    <div class="avance-cartes">{cartes}</div>
+    <p class="small avance-note"><strong>Qui y a droit ?</strong> {AVANCE_CONDITIONS}</p>
+  </div>
+</section>
+'''
 
 def page_services():
     h = head("Services : canapé, tapis, matelas, voiture à Toulouse | Nadifa Propreté",
-             "Nettoyage à domicile à Toulouse : canapés, fauteuils, tapis, moquettes et matelas. Intérieur de voiture dès 50 €. Devis sur photo avant l'intervention.",
+             "Nettoyage à domicile à Toulouse : canapés, fauteuils, tapis, moquettes et matelas. Intérieur de voiture. 50 % déduits avec l'avance immédiate. Prix sur appel.",
              "services.html", extra=breadcrumb("Services","services.html"))
     # Les pages ouvertes aussi aux particuliers (vitres, fin de chantier, déménagement) : mêmes pages que côté Professionnels.
     cartes_particuliers = "".join(carte_pro(d, d.get("card_particuliers", d["card"])) for d in PRO_PAGES if d.get("particuliers"))
@@ -521,29 +585,31 @@ def page_services():
   <div class="wrap">
     <p class="eyebrow">Services</p>
     <h1>Nos services de nettoyage à domicile à Toulouse</h1>
-    <p class="lead">Envoyez une photo sur WhatsApp : on vous rappelle rapidement avec le tarif exact.</p>
+    <p class="lead">Appelez-nous pour connaître votre prix, ou envoyez une photo sur WhatsApp : on vous rappelle rapidement.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="{WA_DEVIS}" target="_blank" rel="noopener">{ICON["wa"]} Obtenir mon tarif</a>
-      <a class="btn btn-ghost" href="reservation.html">Réserver un créneau</a>
+      <a class="btn btn-primary" href="tel:{PHONE_T}">{ICON["phone"]} Appeler le {PHONE_H}</a>
+      <a class="btn btn-ghost" href="{WA_DEVIS}" target="_blank" rel="noopener">{ICON["wa"]} Envoyer une photo</a>
     </div>
     <ul class="hero-proof">
+      <li>{ICON["check"]} 50&nbsp;% avec l'avance immédiate</li>
       <li>{ICON["check"]} Intervention sous 48 h</li>
       <li>{ICON["check"]} Déplacement gratuit à 10 km</li>
       <li>{ICON["check"]} Avis Google 5/5</li>
     </ul>
   </div>
 </section>
-
+{avance_immediate()}
 <section class="section" id="canapes">
   <div class="wrap service-block bloc-prix">
     <div class="service-media">{avant_apres("canape-marine-avant", "canape-marine-apres", "Grand canapé bleu marine avant nettoyage : assises et méridienne couvertes d'auréoles", "Le même canapé bleu marine après nettoyage à domicile par Nadifa Propreté", sizes=TAILLE_BLOC)}</div>
     <div class="service-text">
       <span class="icon">{ICON["sofa"]}</span>
       <h2>Canapés et fauteuils</h2>
-      <p>Tissu, microfibre, velours, lin : pré-traitement des taches, injection-extraction sur l'assise, le dossier et les accoudoirs, puis finition. Sec en quelques heures. Le cuir est aussi pris en charge, au même prix que le tissu.</p>
+      <p>Tissu, microfibre, velours, lin : pré-traitement des taches, injection-extraction sur l'assise, le dossier et les accoudoirs, puis finition. Sec en quelques heures. Le cuir est aussi pris en charge.</p>
       <ul class="pricelist">
-        {"".join(price_row(*x) for x in PRIX_CANAPE)}
+        {"".join(presta_row(*x) for x in PRESTA_CANAPE)}
       </ul>
+      {prix_appel(avance=True)}
       <p><a class="link-more" href="nettoyage-canape-toulouse.html">Tout savoir sur cette prestation</a></p>
     </div>
   </div>
@@ -561,8 +627,9 @@ def page_services():
       <h2>Tapis et moquettes</h2>
       <p>Le tapis est nettoyé chez vous, sans l'emporter : dépoussiérage, injection-extraction, remise en forme des fibres. Pour les moquettes, comptez une pièce en une heure environ.</p>
       <ul class="pricelist">
-        {"".join(price_row(*x) for x in PRIX_TAPIS)}
+        {"".join(presta_row(*x) for x in PRESTA_TAPIS)}
       </ul>
+      {prix_appel(avance=True)}
       <p><a class="link-more" href="nettoyage-tapis-moquette-toulouse.html">Tout savoir sur cette prestation</a></p>
     </div>
   </div>
@@ -576,8 +643,9 @@ def page_services():
       <h2>Matelas</h2>
       <p>Traces de transpiration, auréoles, poussière et acariens : le matelas est nettoyé sur la face de couchage, puis séché par extraction. Vous dormez dessus le soir même.</p>
       <ul class="pricelist">
-        {"".join(price_row(*x) for x in PRIX_MATELAS)}
+        {"".join(presta_row(*x) for x in PRESTA_MATELAS)}
       </ul>
+      {prix_appel(avance=True)}
       <p class="small muted">Deuxième face ou sommier tapissier : sur demande.</p>
       <p><a class="link-more" href="nettoyage-matelas-toulouse.html">Tout savoir sur cette prestation</a></p>
     </div>
@@ -592,9 +660,10 @@ def page_services():
       <h2>Intérieur de voiture</h2>
       <p>Voiture personnelle, voiture pro qui tourne sur les chantiers, véhicule de famille : nous intervenons sur votre parking, chez vous ou au travail.</p>
       <ul class="pricelist">
-        {"".join(price_row(*x) for x in PRIX_VOITURE)}
+        {"".join(presta_row(*x) for x in PRESTA_VOITURE)}
       </ul>
-      <p class="small muted">Le tarif dépend de la taille du véhicule (citadine, berline, SUV, utilitaire) et de son état. Devis sur photo : le prix total vous est annoncé avant l'intervention.</p>
+      {prix_appel()}
+      <p class="small muted">Le prix dépend de la taille du véhicule (citadine, berline, SUV, utilitaire) et de son état.</p>
       <p><a class="link-more" href="nettoyage-interieur-voiture-toulouse.html">Tout savoir sur cette prestation</a></p>
     </div>
   </div>
@@ -626,21 +695,7 @@ def page_services():
   </div>
 </section>
 
-<section class="section" id="remise">
-  <div class="wrap narrow">
-    <p class="eyebrow">Remise</p>
-    <h2>−{REMISE_POURCENT}&nbsp;% dès deux prestations</h2>
-    <p>Dès deux prestations dans la même intervention (même jour, même adresse), nous retirons {REMISE_POURCENT}&nbsp;% du total des prestations. La remise vaut pour toutes les catégories, voiture comprise. Le total est arrondi à l'euro du dessous. Le déplacement, quand il est facturé, n'est pas remisé.</p>
-    <ul class="pricelist">
-      {remise_exemple("Canapé 2 ou 3 places + matelas 2 places", [ligne(PRIX_CANAPE, "Canapé 2 ou 3 places"), ligne(PRIX_MATELAS, "Matelas 2 places")])}
-      {remise_exemple("Canapé 2 ou 3 places + fauteuil", [ligne(PRIX_CANAPE, "Canapé 2 ou 3 places"), ligne(PRIX_CANAPE, "Fauteuil")])}
-      {remise_exemple("Canapé 2 ou 3 places + voiture Formule Premium", [ligne(PRIX_CANAPE, "Canapé 2 ou 3 places"), ligne(PRIX_VOITURE, "Formule Premium")])}
-    </ul>
-    <p class="small muted">Pour la voiture, le prix dépend du véhicule : l'exemple part du prix de départ, et le devis sur photo annonce le prix total avant l'intervention.</p>
-  </div>
-</section>
-
-<section class="section section-alt" id="faq">
+<section class="section" id="faq">
   <div class="wrap narrow">
     <div class="section-head">
       <p class="eyebrow">Questions fréquentes</p>
@@ -650,7 +705,9 @@ def page_services():
     <details><summary>Dois-je déplacer mon canapé ou mon matelas ?</summary><p>Non. Nous intervenons à domicile, dans la pièce où se trouve le meuble. Nous avons seulement besoin d'une prise électrique.</p></details>
     <details><summary>Les taches anciennes partent-elles ?</summary><p>La plupart, oui : traces de boisson, sueur, auréoles, poussière incrustée. Certaines teintures (encre, colorant) peuvent laisser une marque atténuée. Envoyez une photo, nous vous dirons franchement ce qu'il est possible d'obtenir.</p></details>
     <details><summary>Où intervenez-vous ?</summary><p>À Toulouse (tous quartiers) et dans les communes proches : {ZONES_TXT}. {DEPLACEMENT}</p></details>
-    <details><summary>Comment se passe le paiement ?</summary><p>Vous réglez après l'intervention.</p></details>
+    <details><summary>Combien ça coûte ?</summary><p>Le prix dépend de la taille, de la matière et de l'état. Appelez-nous au <a href="tel:{PHONE_T}">{PHONE_H}</a> : on vous le donne au téléphone.</p></details>
+    <details><summary>Qui a droit aux 50 % ?</summary><p>{AVANCE_CONDITIONS}</p></details>
+    <details><summary>Comment se passe le paiement ?</summary><p>Vous réglez après l'intervention. Avec l'avance immédiate, l'Urssaf prélève seulement votre part.</p></details>
   </div>
 </section>
 
@@ -736,7 +793,7 @@ def page_reservation():
         <button class="btn btn-primary btn-lg" type="submit">{ICON["wa"]} Envoyer sur WhatsApp</button>
         <a class="btn btn-ghost" id="mail-fallback" href="mailto:{EMAIL}?subject=Demande%20de%20nettoyage">{ICON["mail"]} Plutôt par e-mail</a>
       </div>
-      <p class="small muted">Pensez à joindre une photo dans WhatsApp après l'envoi : c'est ce qui permet de donner un prix fixe.</p>
+      <p class="small muted">Pensez à joindre une photo dans WhatsApp après l'envoi : elle nous aide à préparer votre prix.</p>
     </form>
 
     <aside class="aside">
@@ -776,7 +833,7 @@ def page_contact():
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h1>Contacter Nadifa Propreté à Toulouse</h1>
-    <p class="lead">Le plus rapide : une photo sur WhatsApp. On vous rappelle rapidement avec un prix fixe et un créneau.</p>
+    <p class="lead">Le plus rapide : une photo sur WhatsApp. On vous rappelle rapidement avec votre prix et un créneau.</p>
   </div>
 </section>
 
@@ -837,11 +894,8 @@ def breadcrumb3(name, path, parent=("Services", "services.html")):
 </script>
 '''
 
-def ld_service(name, service_type, desc, path, min_price=None, offers=None):
-    offer = (f''',
-  "offers": {{ "@type": "Offer", "priceCurrency": "EUR", "priceSpecification": {{ "@type": "PriceSpecification", "minPrice": "{min_price}", "priceCurrency": "EUR" }} }}''' if min_price else "")
-    if offers:  # prix fixes : une offre par prestation
-        offer = ',\n  "offers": [\n    ' + ",\n    ".join(offers) + "\n  ]"
+def ld_service(name, service_type, desc, path, offers=None):
+    offer = ',\n  "offers": [\n    ' + ",\n    ".join(offers) + "\n  ]" if offers else ""  # une offre par prestation
     return f'''<script type="application/ld+json">
 {{
   "@context": "https://schema.org",
@@ -925,62 +979,64 @@ SVC_PAGES = [
       img_alt="Buse d'injection-extraction sur un canapé en tissu clair pendant le nettoyage",
       hero_img="canape-page-hero", hero_alt="Canapé gris à boudins après nettoyage à domicile par Nadifa Propreté à Toulouse",
       title="Nettoyage canapé à domicile à Toulouse | Nadifa Propreté",
-      desc="Nettoyage de canapé et fauteuil à domicile à Toulouse, en tissu ou en cuir : canapé 2 ou 3 places 69 €, 4 ou 5 places ou d'angle 79 €, fauteuil 25 €.",
+      desc="Nettoyage de canapé et fauteuil à domicile à Toulouse, en tissu ou en cuir. 50 % déduits avec l'avance immédiate. Prix sur appel.",
       h1="Nettoyage de canapé à domicile à Toulouse",
-      lead="Tissu, microfibre, velours, lin ou cuir : votre canapé est nettoyé en profondeur chez vous. Vous envoyez une photo, vous recevez un prix fixe, nous venons sous 48 h.",
-      stype="Nettoyage de textile d'ameublement", min_price=None,
+      lead="Tissu, microfibre, velours, lin ou cuir : votre canapé est nettoyé en profondeur chez vous. Vous appelez, on vous donne votre prix, nous venons sous 48 h.",
+      stype="Nettoyage de textile d'ameublement",
       intro=["Un canapé en tissu accumule au fil des mois poussière, sueur, traces de boisson et odeurs. Un coup d'aspirateur ne touche que la surface : la saleté reste dans la mousse et dans la fibre.",
              "L'injection-extraction injecte de l'eau et un produit adapté au textile au cœur de la fibre, puis aspire immédiatement le tout avec la saleté dissoute. Le canapé est nettoyé en profondeur, sans être détrempé."],
       included=["Assise, dossier et accoudoirs","Détachage des taches et auréoles","Nettoyage en profondeur adapté à la matière","Nettoyage à la vapeur quand la matière le permet","Séchage en quelques heures"],
-      prices=PRIX_CANAPE,
-      price_note="Devis sur photo : le prix total vous est annoncé avant l'intervention.",
+      prestations=PRESTA_CANAPE,
+      avance=PHOTO_TRAVAIL,
       faq=[("Combien de temps faut-il pour que le canapé sèche ?","Quelques heures. L'extraction retire la majeure partie de l'eau ; une pièce aérée accélère encore le séchage."),
            ("Faut-il déplacer le canapé ?","Non. Nous intervenons dans la pièce où il se trouve. Il nous faut seulement une prise électrique à proximité."),
            ("Les vieilles taches partent-elles ?","La plupart, oui : boissons, sueur, auréoles, poussière incrustée. Certaines teintures (encre, colorant) peuvent laisser une marque atténuée. Envoyez une photo, nous vous disons franchement ce qu'il est possible d'obtenir."),
-           ("Et les canapés en cuir ?","Oui, nous nettoyons aussi les canapés en cuir, au même prix que les canapés en tissu.")]),
+           ("Et les canapés en cuir ?","Oui, nous nettoyons aussi les canapés en cuir, à la main et avec un produit adapté.")]),
  dict(path="nettoyage-tapis-moquette-toulouse.html", crumb="Nettoyage de tapis et moquette", icon="rug", img="tapis",
       img_alt="Tapis de salon bleu à médaillon nettoyé à domicile par Nadifa Propreté à Toulouse",
       title="Nettoyage tapis et moquette à domicile à Toulouse | Nadifa Propreté",
-      desc="Nettoyage de tapis et moquette à domicile à Toulouse par injection-extraction, sans emporter le tapis : petit tapis 35 €, grand tapis 45 €, moquette 8 €/m².",
+      desc="Nettoyage de tapis et moquette à domicile à Toulouse, sans emporter le tapis. 50 % déduits avec l'avance immédiate. Prix sur appel.",
       h1="Nettoyage de tapis et moquette à domicile à Toulouse",
       lead="Votre tapis est nettoyé chez vous, sans l'emporter : dépoussiérage, injection-extraction, remise en forme des fibres. Pour les moquettes, comptez environ une heure par pièce.",
-      stype="Nettoyage de tapis et moquettes", min_price=None,
+      stype="Nettoyage de tapis et moquettes",
       intro=["Un tapis de salon retient la poussière, les miettes, les poils d'animaux et les taches du quotidien. Avec le temps, les couleurs se ternissent et les fibres se tassent.",
              "Pas besoin de le rouler ni de le déposer au pressing : nous le nettoyons sur place. Même chose pour les moquettes de chambre, de salon, de bureau ou d'escalier."],
       included=["Dépoussiérage en profondeur","Pré-traitement des taches","Injection-extraction avec un produit adapté à la fibre","Remise en forme des fibres"],
-      prices=PRIX_TAPIS,
-      price_note="Devis sur photo : le prix total vous est annoncé avant l'intervention (indiquez les dimensions du tapis ou la surface de moquette).",
+      prestations=PRESTA_TAPIS,
+      prix_note="Pour aller plus vite, préparez les dimensions du tapis ou la surface de moquette.",
+      avance=("tapis-rond-apres", "Tapis rond bleu après nettoyage à domicile par Nadifa Propreté", 1400, 1400),
       faq=[("Faut-il emporter le tapis ?","Non, il est nettoyé chez vous. Il suffit de libérer la surface et d'avoir une prise électrique."),
            ("Combien de temps pour une moquette ?","Environ une heure par pièce, puis quelques heures de séchage."),
            ("Tous les tapis peuvent-ils être nettoyés ?","La plupart des tapis en fibres synthétiques, laine ou coton, oui. Pour un tapis ancien ou fragile, envoyez une photo : nous vous dirons s'il vaut mieux le confier à un spécialiste.")]),
  dict(path="nettoyage-matelas-toulouse.html", crumb="Nettoyage de matelas", icon="bed", img="matelas",
       img_alt="Illustration : aspirateur sur un matelas blanc",
       title="Nettoyage matelas à domicile à Toulouse | Nadifa Propreté",
-      desc="Nettoyage de matelas à domicile à Toulouse par injection-extraction : 1 place 45 €, 2 places 55 €, king size 65 €. Sec le soir même.",
+      desc="Nettoyage de matelas à domicile à Toulouse : sec le soir même. 50 % déduits avec l'avance immédiate. Prix sur appel.",
       h1="Nettoyage de matelas à domicile à Toulouse",
       lead="Traces de transpiration, auréoles, poussière et acariens : le matelas est nettoyé chez vous, sur la face de couchage, puis séché par extraction. Vous dormez dessus le soir même.",
-      stype="Nettoyage de literie", min_price=None,
+      stype="Nettoyage de literie",
       intro=["On passe environ un tiers de sa vie sur son matelas. Il absorbe transpiration, peaux mortes et poussière, qui nourrissent les acariens et laissent des auréoles jaunes.",
              "Le nettoyage par injection-extraction va chercher la saleté dans l'épaisseur du garnissage, là où l'aspirateur ne va pas. Le matelas reste chez vous, il n'y a rien à transporter."],
       included=["Aspiration minutieuse de la face de couchage et des bords","Pré-traitement des auréoles et des taches","Injection-extraction sur toute la face","Séchage accéléré par extraction : sec en quelques heures"],
-      prices=PRIX_MATELAS,
-      price_note="Deuxième face ou sommier tapissier : sur demande. Devis sur photo : le prix total vous est annoncé avant l'intervention.",
+      prestations=PRESTA_MATELAS,
+      prix_note="Deuxième face ou sommier tapissier : sur demande.",
+      avance=("matelas", "Illustration : aspirateur sur un matelas blanc", 1024, 1024),
       faq=[("Peut-on dormir dessus le soir même ?","Oui. Comptez quelques heures de séchage ; en aérant la chambre, le matelas est sec avant le coucher."),
            ("Faut-il retourner le matelas ?","Nous nettoyons la face de couchage. La deuxième face se fait sur demande, si le matelas est réversible."),
            ("Les taches d'urine ou de transpiration partent-elles ?","Elles sont très nettement atténuées, souvent complètement. Envoyez une photo pour un avis honnête avant de réserver.")]),
  dict(path="nettoyage-interieur-voiture-toulouse.html", crumb="Nettoyage intérieur de voiture", icon="car", img="voiture-207",
       img_alt="Intérieur d'une Peugeot 207 après nettoyage par Nadifa Propreté à Toulouse : tableau de bord, siège et moquette",
-      title="Nettoyage intérieur voiture à Toulouse dès 50 € | Nadifa Propreté",
-      desc="Nettoyage intérieur de voiture à Toulouse, chez vous ou au travail : Formule Basique dès 50 €, Premium avec shampoing des sièges dès 70 €. Devis sur photo.",
+      title="Nettoyage intérieur voiture à Toulouse | Nadifa Propreté",
+      desc="Nettoyage intérieur de voiture à Toulouse, chez vous ou au travail : Formule Basique, ou Premium avec shampoing des sièges. Prix sur appel.",
       h1="Nettoyage intérieur de voiture à Toulouse",
-      lead="Voiture personnelle, utilitaire qui tourne sur les chantiers, véhicule de famille : nous nettoyons l'habitacle sur votre parking, chez vous ou au travail. Formule Basique dès 50 €, Premium dès 70 €.",
-      stype="Nettoyage automobile intérieur", min_price="50",
+      lead="Voiture personnelle, utilitaire qui tourne sur les chantiers, véhicule de famille : nous nettoyons l'habitacle sur votre parking, chez vous ou au travail. Deux formules, Basique et Premium.",
+      stype="Nettoyage automobile intérieur",
       intro=["Miettes, sable, poussière sur le tableau de bord, taches sur les sièges, tapis de sol pleins de débris : l'intérieur d'une voiture se salit vite, surtout avec des enfants ou un usage professionnel.",
              "Nous venons avec le matériel : aspirateur professionnel, produits pour plastiques et machine d'injection-extraction pour les sièges et moquettes. Vous n'avez pas à vous déplacer en station."],
       included=["Aspiration complète de l'habitacle et du coffre","Dépoussiérage des plastiques, du tableau de bord, de la console et des aérateurs","Nettoyage des tapis de sol","Formule Premium : shampoing des sièges, tapis et moquettes par injection-extraction"],
-      prices=PRIX_VOITURE,
+      prestations=PRESTA_VOITURE,
       resultats=resultats_voitures,
-      price_note="Le tarif dépend de la taille du véhicule (citadine, berline, SUV, utilitaire) et de son état. Devis sur photo : le prix total vous est annoncé avant l'intervention.",
+      prix_note="Le prix dépend de la taille du véhicule (citadine, berline, SUV, utilitaire) et de son état.",
       faq=[("Où se fait le nettoyage ?","Là où la voiture est garée : devant chez vous, sur votre lieu de travail ou sur un parking, à Toulouse et dans les communes proches."),
            ("Combien de temps ça prend ?","Entre 45 minutes et 2 heures selon la formule, la taille du véhicule et son état."),
            ("Nettoyez-vous les véhicules professionnels ?","Oui : utilitaires d'artisans, VTC, véhicules de société. Pour un entretien régulier de plusieurs véhicules, écrivez-nous pour un tarif adapté."),
@@ -989,24 +1045,20 @@ SVC_PAGES = [
 
 def page_service(d):
     others = "".join(f'<a class="btn btn-secondary" href="{o["path"]}">{o["crumb"]}</a>' for o in SVC_PAGES if o is not d)
-    offers = None if d["min_price"] else ld_offers(d["prices"], d["stype"])  # voiture : prix « à partir de », une seule offre
-    if offers:  # la description Google est écrite à la main : elle doit reprendre chaque prix de la grille
-        manquants = [p for _, _, p in d["prices"] if p[0].isdigit() and p not in d["desc"]]
-        if manquants:
-            raise ValueError(f"{d['path']} : prix absent(s) de la description Google : {', '.join(manquants)}")
-    h = head(d["title"], d["desc"], d["path"], extra=breadcrumb3(d["crumb"], d["path"]) + ld_service(d["crumb"], d["stype"], d["desc"], d["path"], d["min_price"], offers))
+    h = head(d["title"], d["desc"], d["path"], extra=breadcrumb3(d["crumb"], d["path"]) + ld_service(d["crumb"], d["stype"], d["desc"], d["path"], ld_offers(d["prestations"], d["stype"])))
     largeur, hauteur = d.get("img_taille", (1024, 1024))  # largeur et hauteur : même rapport que la photo, pour qu'elle s'affiche en entier
     intro = "".join(f"<p>{x}</p>" for x in d["intro"])
     included = "".join(f'<li>{ICON["check"]} {x}</li>' for x in d["included"])
-    prices = "".join(price_row(*x) for x in d["prices"])
+    prestations = "".join(presta_row(*x) for x in d["prestations"])
+    note = f'<p class="small muted">{d["prix_note"]}</p>' if "prix_note" in d else ""
+    avance = avance_bandeau(*d["avance"]) if "avance" in d else ""  # la voiture n'y a pas droit
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in d["faq"])
     actions = f'''<div class="hero-actions">
-      <a class="btn btn-primary" href="{WA_DEVIS}" target="_blank" rel="noopener">{ICON["wa"]} Obtenir mon prix sur WhatsApp</a>
-      <a class="btn btn-ghost" href="tel:{PHONE_T}">{ICON["phone"]} {PHONE_H}</a>
+      <a class="btn btn-primary" href="tel:{PHONE_T}">{ICON["phone"]} Appeler le {PHONE_H}</a>
+      <a class="btn btn-ghost" href="{WA_DEVIS}" target="_blank" rel="noopener">{ICON["wa"]} Envoyer une photo</a>
     </div>'''
     fil_ariane = f'<p class="eyebrow"><a href="services.html">Services</a> · {d["crumb"]}</p>'
     if "matieres" in d:  # page Canapé : grande photo, résultats et méthode par matière
-        grille_prix = " · ".join(f"<span>{nom}&nbsp;: {prix}</span>" for nom, _, prix in d["prices"])
         haut_de_page = f'''
 <section class="page-hero">
   {picture(d["hero_img"], d["hero_alt"], sizes="100vw", cls="page-hero-img", eager=True, w=1400, h=700)}
@@ -1015,7 +1067,7 @@ def page_service(d):
       {fil_ariane}
       <h1>{d["h1"]}</h1>
       <p class="lead">{d["lead"]}</p>
-      <p class="page-hero-prix">{grille_prix}</p>
+      <p class="page-hero-prix">Prix sur appel · 50&nbsp;% avec l'avance immédiate</p>
       {actions}
     </div>
   </div>
@@ -1058,7 +1110,7 @@ def page_service(d):
 '''
         methode = ""
         fond_pourquoi = "section"
-    body = f'''{haut_de_page}
+    body = f'''{haut_de_page}{avance}
 <section class="{fond_pourquoi}">
   <div class="wrap service-block">
     <div class="service-media">{picture(d["img"], d["img_alt"], sizes="(max-width: 900px) 100vw, 40vw", w=largeur, h=hauteur)}</div>
@@ -1077,10 +1129,10 @@ def page_service(d):
       <ul class="checklist">{included}</ul>
     </div>
     <div>
-      <h2>Tarifs</h2>
-      <ul class="pricelist">{prices}</ul>
-      <p class="small muted">{d["price_note"]}</p>
-      <p class="small muted">Dès deux prestations dans la même intervention, −{REMISE_POURCENT}&nbsp;% sur le total : <a href="services.html#remise">voir la remise</a>.</p>
+      <h2>Prestations</h2>
+      <ul class="pricelist">{prestations}</ul>
+      {prix_appel(avance="avance" in d)}
+      {note}
     </div>
   </div>
 </section>
@@ -1089,7 +1141,7 @@ def page_service(d):
   <div class="wrap">
     <div class="section-head"><h2>Comment ça se passe</h2></div>
     <ol class="steps">
-      <li><span class="step-num">1</span><h3>Vous envoyez une photo</h3><p>Sur WhatsApp ou par téléphone. On vous rappelle rapidement avec un prix fixe.</p></li>
+      <li><span class="step-num">1</span><h3>Vous nous appelez</h3><p>On vous donne votre prix au téléphone. Vous pouvez aussi envoyer une photo sur WhatsApp.</p></li>
       <li><span class="step-num">2</span><h3>On fixe un créneau</h3><p>Généralement sous 48 h, tous les jours sauf le vendredi, de 7 h à 22 h 30.</p></li>
       <li><span class="step-num">3</span><h3>Nettoyage sur place</h3><p>Chez vous ou là où est garé le véhicule. Il suffit d'une prise électrique.</p></li>
       <li><span class="step-num">4</span><h3>Vous réglez</h3><p>Vous réglez après l'intervention.</p></li>
@@ -1561,8 +1613,8 @@ def page_404():
 CSS = r'''
 :root{
   --navy:#0b1f33; --navy-2:#122b45; --ink:#13202e; --text:#2b3a4a; --muted:#5f6f80;
-  --accent:#0cc0df; --accent-2:#089fb9; --accent-soft:#e3f8fc; --bg:#ffffff; --bg-alt:#f3f8fb;
-  --line:#e2e9ef; --navy-rgb:11,31,51; --radius:16px; --shadow:0 10px 30px rgba(11,31,51,.08);
+  --accent:#0cc0df; --accent-2:#089fb9; --accent-soft:#e3f8fc; --accent-ink:#067a92; --bg:#ffffff; --bg-alt:#f3f8fb;
+  --line:#e2e9ef; --on-navy-2:#9fb1c2; --navy-rgb:11,31,51; --radius:16px; --shadow:0 10px 30px rgba(11,31,51,.08);
   --font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -1804,7 +1856,6 @@ details p{margin:0 0 1.1rem;color:var(--muted)}
 .page-hero .lead{color:var(--bg)}
 .page-hero .eyebrow,.page-hero .eyebrow a{color:var(--accent)}
 .page-hero-prix{font-weight:700;margin:0}
-.page-hero-prix span{white-space:nowrap}
 .page-hero .hero-actions{margin-bottom:0}
 @media (max-width:860px){
   .page-hero-img{position:static;height:auto;aspect-ratio:2/1}
@@ -1848,9 +1899,13 @@ details p{margin:0 0 1.1rem;color:var(--muted)}
 .pricelist li:last-child{border-bottom:1px solid var(--line)}
 .pricelist strong{display:block;color:var(--ink)}
 .pricelist .muted{display:block;font-size:.92rem}
-.price{font-weight:800;color:var(--ink);font-size:1.15rem;white-space:nowrap}
+.prix-appel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.2rem;margin:0 0 1.2rem;padding:1.1rem 1.3rem;background:var(--accent-soft);border-radius:var(--radius)}
+.prix-appel>div{flex:1 1 13rem}
+.prix-appel strong{display:block;color:var(--ink);font-size:1.15rem}
+.prix-appel a:not(.btn){color:var(--accent-ink);font-weight:700}
+.prix-appel .btn{white-space:nowrap}
 @media (max-width:860px){.service-block{grid-template-columns:1fr;gap:1.6rem}.service-block.reverse .service-media{order:0}}
-/* Page Particuliers, sur téléphone : titre et texte, puis la photo (ou l'avant/après), puis les prix. */
+/* Page Particuliers, sur téléphone : titre et texte, puis la photo (ou l'avant/après), puis les prestations. */
 @media (max-width:860px){
 .bloc-prix{display:flex;flex-direction:column;align-items:stretch;gap:0}
 .bloc-prix .icon{align-self:flex-start}
@@ -1859,6 +1914,51 @@ details p{margin:0 0 1.1rem;color:var(--muted)}
 .bloc-prix .service-media,.bloc-prix.reverse .service-media{order:2;margin:.4rem 0 1.4rem}
 .bloc-prix .pricelist,.bloc-prix .pricelist~*{order:3}
 }
+
+/* 50 % avec l'avance immédiate */
+.avance{scroll-margin-top:40px} /* le menu fixe ne cache pas le titre */
+.avance-grille{display:grid;grid-template-columns:1.25fr .75fr;gap:3.5rem;align-items:center}
+.avance .hero-actions{margin:1.6rem 0 1.2rem}
+.avance-note{color:var(--on-navy-2);margin:0}
+.avance-note strong{color:var(--bg)}
+.parts{display:grid;grid-template-columns:1fr 1fr;margin-top:1.6rem;border-radius:var(--radius);overflow:hidden}
+.part{padding:1rem 1.2rem;font-weight:600;line-height:1.3}
+.part strong{display:block;font-size:clamp(1.9rem,4.2vw,3rem);font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.part-vous{background:var(--bg);color:var(--ink)}
+.part-etat{background:var(--accent);color:var(--navy)}
+.avance-photo{position:relative}
+.avance-photo img{width:100%;border-radius:var(--radius);box-shadow:0 25px 60px rgba(0,0,0,.35)}
+.macaron{position:absolute;right:-1.2rem;top:-1.6rem;width:148px;height:148px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+.mac-fond{fill:var(--accent);stroke:var(--bg);stroke-width:4}
+.mac-centre{fill:var(--bg)}
+.mac-tour{font-size:17px;font-weight:800;letter-spacing:1.5px;fill:var(--navy)}
+.mac-chiffre{font-size:46px;font-weight:800;fill:var(--navy)}
+.avance-etapes{list-style:none;padding:0;margin:3.5rem 0 2.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.etape-visuel{aspect-ratio:4/3;margin-bottom:1rem;border-radius:var(--radius);overflow:hidden;background:var(--accent-soft)}
+.etape-visuel img{width:100%;height:100%;object-fit:cover}
+.etape-num{color:var(--accent);margin-right:.15em}
+.papier{height:100%;display:flex;justify-content:center;align-items:flex-end}
+.papier-feuille{width:78%;height:86%;padding:.9rem 1rem;background:var(--bg);border-radius:10px 10px 0 0;box-shadow:var(--shadow);color:var(--text);font-size:.85rem;line-height:1.3}
+.papier-titre{display:block;padding-bottom:.5rem;border-bottom:3px solid var(--accent);color:var(--ink);font-size:1rem;font-weight:800}
+.papier-ligne{display:flex;justify-content:space-between;gap:.5rem;padding:.42rem 0;border-bottom:1px solid var(--line)}
+.papier-ligne svg{color:var(--accent-ink)}
+.papier-total{border:0;color:var(--ink);font-weight:800;font-size:1rem}
+.avance-etapes p{margin:0}
+.avance-cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2rem}
+.avance-carte{display:block;border-radius:var(--radius);overflow:hidden;background:var(--bg);text-decoration:none;color:var(--ink);transition:transform .2s}
+.avance-carte:hover{transform:translateY(-4px)}
+.avance-carte img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.avance-carte span{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:1rem 1.2rem}
+.avance-carte em{font-style:normal;font-weight:800;color:var(--accent-ink);white-space:nowrap}
+.avance a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:1100px){.avance-etapes{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .avance-grille{grid-template-columns:1fr;gap:2rem}
+  .avance-photo>img{aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
+  .macaron{right:.8rem;top:-2.2rem;width:124px;height:124px}
+  .avance-cartes{grid-template-columns:1fr;gap:1rem}
+}
+@media (max-width:560px){.avance-etapes{grid-template-columns:1fr;margin-top:2.5rem}.papier-feuille{font-size:1.05rem}.papier-titre,.papier-total{font-size:1.25rem}.papier-ligne{padding:.6rem 0}.part{padding:.9rem 1rem;font-size:.95rem}}
 
 /* form */
 .grid-form{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem;align-items:start}
